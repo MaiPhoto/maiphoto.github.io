@@ -154,6 +154,23 @@ kbd { font: inherit; font-weight: 680; font-size: .85em; color: var(--ink); bord
 .panel p { margin-top: .4rem; color: var(--soft); max-width: 38rem; text-wrap: pretty; }
 .panel .window, .panel .still { width: 100%; }
 
+@media (max-width: 359px) { .beer-link svg { display: none; } .beer-link { padding-inline: .7rem !important; font-size: .95rem !important; } }
+/* Handy-Ansicht */
+.phones { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; max-width: 40rem; }
+.phones img { width: 100%; height: auto; border-radius: 1.3rem; border: 1px solid #3a3a3d; }
+.fold .shot { margin-top: .7rem; }
+.shot img { width: 100%; max-width: 32rem; height: auto; border-radius: .8rem; }
+
+/* Bier */
+.top { gap: .8rem 1.6rem; }
+.beer-link { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: 0 1rem 0 .8rem; border-radius: .8rem; background: #0d2a31; color: #fff; font-weight: 640; text-decoration: none; white-space: nowrap; }
+.beer-link svg { width: 1.15rem; height: 1.45rem; }
+.beer { margin-top: 5rem; padding: 2rem 1.4rem; border-radius: 1.6rem; background: #17474f; color: #fff; display: grid; gap: 1.2rem; }
+.beer > svg { width: 5.5rem; }
+.beer p { margin-top: .7rem; max-width: 34rem; color: #d5e8e6; text-wrap: pretty; }
+.beer .button { margin-top: 1.4rem; }
+.beer .small { font-size: .95rem; }
+
 /* Aufklappen */
 .fold { border-top: 1px solid var(--line); }
 .fold:last-of-type { border-bottom: 1px solid var(--line); }
@@ -221,7 +238,15 @@ footer p + p { margin-top: .6rem; }
   .rise { margin-top: 3.2rem; }
   .hero .actions { margin-top: 1.4rem; }
   .try { grid-template-columns: 1fr 1.35fr; gap: 4rem; align-items: center; }
-  .fold dl { grid-template-columns: 1fr 1fr; gap: 1.6rem 3rem; }
+  .beer-link { order: 2; }
+  .phones { gap: 2rem; }
+  .phones img { border-radius: 2.2rem; }
+  .top nav { margin-left: auto; }
+  .beer { margin-top: 6rem; padding: 3rem 3.5rem; grid-template-columns: auto 1fr; gap: 3.5rem; align-items: center; }
+  .beer > svg { width: 10rem; }
+  .beer .button { display: inline-flex; padding-inline: 2.4rem; }
+  .fold dl { display: block; columns: 2; column-gap: 3rem; }
+  .fold dl > div { break-inside: avoid; padding-bottom: 1.6rem; }
 }
 .on-mac-text, .keys small { display: none; }
 @media (hover: hover) and (pointer: fine) { .on-mac-text { display: block; } .keys small { display: inline; } .on-phone-text { display: none; } }
@@ -246,6 +271,7 @@ footer p + p { margin-top: .6rem; }
   <div class="wrap">
     <div class="top">
       <p class="brand"><img src="icon.png" alt="" width="42" height="42">MaiPhoto</p>
+      <a class="beer-link" href="https://ko-fi.com/thienmai"><svg viewBox="0 0 120 150" aria-hidden="true"><path d="M88 58h12a14 14 0 0 1 14 14v24a14 14 0 0 1-14 14H86" fill="none" stroke="#e3f3f0" stroke-width="9"/><path d="M14 44h76l-5 92a8 8 0 0 1-8 8H27a8 8 0 0 1-8-8Z" fill="#ffb55e"/><path d="M34 66l3 60M52 66v60M70 66l-3 60" stroke="#e8963a" stroke-width="5" stroke-linecap="round"/><path d="M10 46a15 15 0 0 1 12-24 20 20 0 0 1 36-8 17 17 0 0 1 28 9 13 13 0 0 1 8 23c-6 5-13 1-17 3-5 3-3 17-10 17s-5-14-11-16-9 4-16 3-9-5-15-4-10 1-15-3Z" fill="#fffaf0"/></svg>Buy me a beer</a>
       <nav aria-label="On this page"><a href="#features">Features</a><a href="#try">Try it</a><a href="#more">More</a><a href="#open">First start</a></nav>
     </div>
     <div class="copy">
@@ -282,8 +308,8 @@ footer p + p { margin-top: .6rem; }
     <div class="panel" id="blinks"><picture class="window crop"><source media="(max-width: 599px)" srcset="shots/faces-s.webp" width="914" height="1140"><img src="shots/faces.webp" srcset="shots/faces-m.webp 1200w, shots/faces.webp 2200w" sizes="(min-width: 1180px) 68rem, 92vw" width="2200" height="1380" loading="lazy" alt="Five similar photos in columns with the four faces below. In four photos one person has closed eyes, framed in red or orange. The second photo is suggested: eyes open, 4 of 4."></picture><h3>Someone always blinks</h3><p>Every column is a photo, every row a person. Red means closed eyes, orange maybe closed. MaiPhoto suggests the photo where everyone looks.</p><a class="watch" href="watch/faces.mp4" data-title="Find the group photo where nobody blinks" aria-label="Watch: Find the group photo where nobody blinks"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg>Watch</a></div>
     <div class="panel" id="selection"><picture class="window sheet"><img src="shots/suggest.webp" srcset="shots/suggest-m.webp 1100w, shots/suggest.webp 1713w" sizes="(min-width: 1180px) 68rem, 92vw" width="1713" height="1430" loading="lazy" alt="The window Suggest Selection with 21 of 51 photos, each with a reason."></picture><h3>Say how many you want</h3><p>Tight, generous or an exact number. Every photo comes with its reason, and nothing is kept until you confirm.</p><a class="watch" href="watch/suggest.mp4" data-title="Let MaiPhoto suggest a selection" aria-label="Watch: Let MaiPhoto suggest a selection"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg>Watch</a></div>
     <div class="panel" id="video"><picture class="window"><img src="shots/video.webp" srcset="shots/video-m.webp 1200w, shots/video.webp 2200w" sizes="(min-width: 1180px) 68rem, 92vw" width="2200" height="1381" loading="lazy" alt="A clip of friends on a roof terrace. Two parts of the timeline are selected."></picture><h3>The best parts are already marked</h3><p>In longer clips, one key cuts them out. MaiPhoto also points out shaky, dark or silent parts. Then continue in DaVinci Resolve.</p><a class="watch" href="watch/best-moments.mp4" data-title="Cut out the best moments" aria-label="Watch: Cut out the best moments"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg>Watch</a></div>
-    <div class="panel" id="presets"><a class="still" href="watch/presets.mp4" data-title="See your Lightroom presets" aria-label="Watch: See your Lightroom presets"><img src="shots/presets.webp" width="1280" height="720" loading="lazy" alt=""><span class="disc"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg></span></a><h3>Your Lightroom presets on your own photos</h3><p>Pick a favorite, straighten, set the exposure. It all goes to Lightroom Classic with your stars and colors. The preview comes close but is not identical.</p><a class="watch" href="watch/lightroom.mp4" data-title="Adjust, then hand over to Lightroom" aria-label="Watch the handover: Adjust, then hand over to Lightroom"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg>Watch the handover</a></div>
-    <div class="panel" id="iphone"><a class="still" href="watch/iphone.mp4" data-title="Choose on your iPhone" aria-label="Watch: Choose on your iPhone"><img src="shots/iphone.webp" width="1280" height="720" loading="lazy" alt=""><span class="disc"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg></span></a><h3>Choose on the sofa</h3><p>Right to keep, left to reject, up for five stars. It runs in the browser on your own Wi-Fi with a password, no app needed.</p></div>
+    <div class="panel" id="presets"><picture class="window crop"><source media="(max-width: 599px)" srcset="shots/presets-s.webp" width="1000" height="712"><img src="shots/presets.webp" srcset="shots/presets-m.webp 1200w, shots/presets.webp 2200w" sizes="(min-width: 1180px) 68rem, 92vw" width="2200" height="1381" loading="lazy" alt="A photo of a colorful street in MaiPhoto. The panel on the right shows it with six different presets, Cinema is selected."></picture><h3>Your Lightroom presets on your own photos</h3><p>Pick a favorite, straighten, set the exposure. It all goes to Lightroom Classic with your stars and colors. The preview comes close but is not identical.</p><a class="watch" href="watch/lightroom.mp4" data-title="Adjust, then hand over to Lightroom" aria-label="Watch the handover: Adjust, then hand over to Lightroom"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg>Watch the handover</a></div>
+    <div class="panel" id="iphone"><div class="phones"><img src="shots/phone-swipe.webp" width="700" height="1354" loading="lazy" alt="MaiPhoto on the phone: a photo is being swiped to the right, a green label says Keep."><img src="shots/phone-group.webp" width="700" height="1354" loading="lazy" alt="MaiPhoto on the phone with a group photo and the hint: Suggested Keep, best of 5 similar ones, sharp."></div><h3>Choose on the sofa</h3><p>Right to keep, left to reject, up for five stars. It runs in the browser on your own Wi-Fi with a password, no app needed.</p></div>
   </section>
 
   <section class="try" id="try">
@@ -306,14 +332,14 @@ footer p + p { margin-top: .6rem; }
     <h2>And the rest</h2>
     <div class="folds">
       <details class="fold"><summary><strong>Before you choose</strong><span>Import, camera clocks, RAW and JPEG, film recipes</span></summary><div><dl><div><dt>Import that checks itself</dt><dd>Copies from the card, to a second drive if you like, and verifies every copy.</dd><a class="watch" href="watch/start.mp4" data-title="Import that checks itself" aria-label="Watch: Import that checks itself"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg>Watch</a></div><div><dt>Two cameras in the right order</dt><dd>Find the same moment on both and everything lines up.</dd><a class="watch" href="watch/camera-clocks.mp4" data-title="Two cameras in the right order" aria-label="Watch: Two cameras in the right order"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg>Watch</a></div><div><dt>RAW and JPEG as one photo</dt><dd>One decision counts for both, even in separate folders.</dd></div><div><dt>Film simulation and recipe</dt><dd>Filter and group Fujifilm photos by look.</dd></div></dl></div></details>
-      <details class="fold"><summary><strong>While you choose</strong><span>Keyboard, compare, focus check, people, chapters</span></summary><div><dl><div><dt>Everything on the keyboard</dt><dd>Keep, reject, stars, colors. Every key can be changed.</dd></div><div><dt>A whole series side by side</dt><dd>Compare up to 12 photos.</dd><a class="watch" href="watch/best-of-series.mp4" data-title="A whole series side by side" aria-label="Watch: A whole series side by side"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg>Watch</a></div><div><dt>Focus check</dt><dd>Perfect, good, soft or missed, also as a filter.</dd></div><div><dt>Everyone in your photos</dt><dd>Groups faces by person, so you find every photo of someone.</dd><a class="watch" href="watch/people.mp4" data-title="Everyone in your photos" aria-label="Watch: Everyone in your photos"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg>Watch</a></div><div><dt>Chapters and gaps</dt><dd>Shows which parts of the day have no keepers yet.</dd><a class="watch" href="watch/gap-check.mp4" data-title="Chapters and gaps" aria-label="Watch: Chapters and gaps"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg>Watch</a></div><div><dt>Your taste</dt><dd>Learns from finished shoots, if you want it to.</dd></div></dl></div></details>
-      <details class="fold"><summary><strong>When you’re done</strong><span>JPEGs, straighten, stills, LUTs, disk space, statistics</span></summary><div><dl><div><dt>JPEGs for clients and the web</dt><dd>Several sizes at once, with your logo and copyright.</dd><a class="watch" href="watch/jpeg-copies.mp4" data-title="JPEGs for clients and the web" aria-label="Watch: JPEGs for clients and the web"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg>Watch</a></div><div><dt>Rotate and straighten</dt><dd>Many photos at once. The original stays as it is.</dd><a class="watch" href="watch/transform.mp4" data-title="Rotate and straighten" aria-label="Watch: Rotate and straighten"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg>Watch</a></div><div><dt>A photo from a video</dt><dd>Saves any frame as a JPEG in full resolution.</dd><a class="watch" href="watch/still.mp4" data-title="A photo from a video" aria-label="Watch: A photo from a video"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg>Watch</a></div><div><dt>Log footage in color</dt><dd>Preview your LUT. The clip itself doesn’t change.</dd><a class="watch" href="watch/lut.mp4" data-title="Log footage in color" aria-label="Watch: Log footage in color"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg>Watch</a></div><div><dt>Free up disk space</dt><dd>Shows the space unused RAWs take and moves them to the Trash.</dd><a class="watch" href="watch/storage.mp4" data-title="Free up disk space" aria-label="Watch: Free up disk space"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg>Watch</a></div><div><dt>Statistics</dt><dd>What you keep of each series, and focus by camera and lens.</dd></div></dl></div></details>
+      <details class="fold"><summary><strong>While you choose</strong><span>Keyboard, compare, focus check, people, chapters</span></summary><div><dl><div><dt>Everything on the keyboard</dt><dd>Keep, reject, stars, colors. Every key can be changed.</dd></div><div><dt>A whole series side by side</dt><dd>Compare up to 12 photos.</dd><dd class="shot"><img src="shots/series.webp" width="1100" height="869" loading="lazy" alt="Ten similar photos of a running dog side by side, each with a focus rating. One is suggested."></dd></div><div><dt>Focus check</dt><dd>Perfect, good, soft or missed, also as a filter.</dd></div><div><dt>Everyone in your photos</dt><dd>Groups faces by person, so you find every photo of someone.</dd><dd class="shot"><img src="shots/people.webp" width="1100" height="179" loading="lazy" alt="Eight people found in the photos, each with a name field and the number of photos."></dd></div><div><dt>Chapters and gaps</dt><dd>Shows which parts of the day have no keepers yet.</dd><a class="watch" href="watch/gap-check.mp4" data-title="Chapters and gaps" aria-label="Watch: Chapters and gaps"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg>Watch</a></div><div><dt>Your taste</dt><dd>Learns from finished shoots, if you want it to.</dd></div></dl></div></details>
+      <details class="fold"><summary><strong>When you’re done</strong><span>JPEGs, straighten, stills, LUTs, disk space, statistics</span></summary><div><dl><div><dt>JPEGs for clients and the web</dt><dd>Several sizes at once, with your logo and copyright.</dd><dd class="shot"><img src="shots/export.webp" width="1000" height="882" loading="lazy" alt="The export window: 22 photos as JPEG in full size, for sharing or for the web."></dd></div><div><dt>Rotate and straighten</dt><dd>Many photos at once. The original stays as it is.</dd><a class="watch" href="watch/transform.mp4" data-title="Rotate and straighten" aria-label="Watch: Rotate and straighten"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg>Watch</a></div><div><dt>A photo from a video</dt><dd>Saves any frame as a JPEG in full resolution.</dd><a class="watch" href="watch/still.mp4" data-title="A photo from a video" aria-label="Watch: A photo from a video"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg>Watch</a></div><div><dt>Log footage in color</dt><dd>Preview your LUT. The clip itself doesn’t change.</dd><a class="watch" href="watch/lut.mp4" data-title="Log footage in color" aria-label="Watch: Log footage in color"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg>Watch</a></div><div><dt>Free up disk space</dt><dd>Shows the space unused RAWs take and moves them to the Trash.</dd><a class="watch" href="watch/storage.mp4" data-title="Free up disk space" aria-label="Watch: Free up disk space"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg>Watch</a></div><div><dt>Statistics</dt><dd>What you keep of each series, and focus by camera and lens.</dd></div></dl></div></details>
     </div>
   </section>
 
   <section class="get">
     <h2>Free, and everything stays on your Mac</h2>
-    <p>No account, no cloud, and your originals stay unchanged. If it saves you time, you can <a href="https://ko-fi.com/thienmai">buy me a beer</a>.</p>
+    <p>No account, no cloud, and your originals stay unchanged. Every feature works without paying.</p>
     <div class="actions on-mac"><a class="button" href="https://github.com/vannguyethung/maiphoto-app/releases/latest">Download for Mac</a><p class="note">Needs Apple silicon and macOS 14 or newer.</p></div>
     <div class="actions on-phone"><a class="button send" href="mailto:?subject=MaiPhoto%20for%20my%20Mac&amp;body=Open%20this%20on%20your%20Mac%20to%20download%20MaiPhoto%3A%0A%0Ahttps%3A%2F%2Fgithub.com%2Fvannguyethung%2Fmaiphoto-app%2Freleases%2Flatest">Send to my Mac</a><p class="note">MaiPhoto runs on the Mac, not on your phone.</p></div>
     <div class="folds">
@@ -326,6 +352,16 @@ footer p + p { margin-top: .6rem; }
     </ol></div></details>
       <details class="fold"><summary><strong>What you need</strong><span>Mac with M1 or newer, macOS 14, 350 MB</span></summary><div><ul><li>Mac with Apple silicon (M1 or newer)</li><li>macOS 14 or newer</li><li>About 350 MB of space</li><li>Your own complete backup of your photos and videos</li></ul></div></details>
       <details class="fold"><summary><strong>Questions or a bug?</strong><span>Write to me, I’d love your feedback</span></summary><div><p>Write to <a href="mailto:MaiPhoto.App@gmail.com?subject=MaiPhoto%20feedback">MaiPhoto.App@gmail.com</a> or open an <a href="https://github.com/vannguyethung/maiphoto-app/issues">issue on GitHub</a>. Issues are public, so don’t attach private photos.</p></div></details>
+    </div>
+  </section>
+
+  <section class="beer" id="beer">
+    <svg viewBox="0 0 120 150" aria-hidden="true"><path d="M88 58h12a14 14 0 0 1 14 14v24a14 14 0 0 1-14 14H86" fill="none" stroke="#e3f3f0" stroke-width="9"/><path d="M14 44h76l-5 92a8 8 0 0 1-8 8H27a8 8 0 0 1-8-8Z" fill="#ffb55e"/><path d="M34 66l3 60M52 66v60M70 66l-3 60" stroke="#e8963a" stroke-width="5" stroke-linecap="round"/><path d="M10 46a15 15 0 0 1 12-24 20 20 0 0 1 36-8 17 17 0 0 1 28 9 13 13 0 0 1 8 23c-6 5-13 1-17 3-5 3-3 17-10 17s-5-14-11-16-9 4-16 3-9-5-15-4-10 1-15-3Z" fill="#fffaf0"/></svg>
+    <div>
+      <h2>Did it save you an evening?</h2>
+      <p>I build MaiPhoto on my own and give it away for free. If it helps you, I’d be happy about a beer. A tip doesn’t unlock anything, it just makes my day.</p>
+      <a class="button" href="https://ko-fi.com/thienmai">Buy me a beer</a>
+      <p class="small">Opens Ko-fi. You choose the amount.</p>
     </div>
   </section>
 </main>
