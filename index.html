@@ -2,12 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MaiPhoto: sort photos and videos on your Mac</title>
 <meta name="description" content="Free Mac app for photographers and filmmakers: find the best shot of a series, see who blinked, cut the best moments out of clips and hand over to Lightroom Classic or DaVinci Resolve. No account, no cloud.">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#86c5dc" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0b1b30" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
@@ -19,357 +18,316 @@
 <meta property="og:url" content="https://maiphoto.github.io/">
 <meta property="og:image" content="https://maiphoto.github.io/share.png">
 <style>
-:root {
-  color-scheme: light dark;
-  --sky: #86c5dc;
-  --haze: #e3f3f0;
-  --sun: #fff6dc;
-  --far: #9cc4bf;
-  --mid: #5f9c97;
-  --near: #2b6f73;
-  --land: #f4f9f8;
-  --ink: #0d2a31;
-  --soft: #41606a;
-  --link: #11606b;
-  --line: #c9dcda;
-  --amber: #ffb55e;
-  --amber-press: #f7a344;
-  --star: 0;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --sky: #0b1b30;
-    --haze: #2f5377;
-    --far: #2b4a69;
-    --mid: #1e3a53;
-    --near: #143040;
-    --land: #0c1f27;
-    --ink: #eef5f3;
-    --soft: #a6bdc1;
-    --link: #8fd3d6;
-    --line: #26414a;
-    --star: .85;
-  }
-}
-* { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-body {
-  margin: 0;
-  background: var(--land);
-  color: var(--ink);
-  font: 400 1.0625rem/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-}
-h1, h2, h3, p, ol, ul { margin: 0; }
-h1, h2, h3 { letter-spacing: -.025em; line-height: 1.08; text-wrap: balance; }
-h1 { font-size: clamp(2.9rem, 13.5vw, 5.4rem); font-weight: 750; letter-spacing: -.045em; line-height: .98; }
-h2 { font-size: clamp(1.9rem, 7vw, 2.75rem); font-weight: 720; }
-h3 { font-size: 1.4rem; font-weight: 680; }
-a { color: var(--link); text-underline-offset: .18em; }
-:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; border-radius: 6px; }
-img, video { display: block; max-width: 100%; }
-.wrap { width: min(100% - 2.5rem, 68rem); margin-inline: auto; }
+:root { color-scheme: light; --ink: #18191a; --soft: #5d6265; --paper: #fff; --mist: #f4f5f5; --line: #dee1e2; --teal: #17656c; --amber: #f7bd70; --night: #101112; --pale: #f5f6f6; --dim: #a5aaac; --edge: clamp(1.25rem, 5vw, 4rem); }
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.5 -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, p, dl, dd, ol, ul { margin: 0; }
+h1, h2 { font-weight: 650; letter-spacing: -.035em; line-height: 1.03; text-wrap: balance; }
+h2 { font-size: clamp(2.5rem, 6.4vw, 5.25rem); }
+h3 { font-size: 1.3rem; font-weight: 640; letter-spacing: -.015em; line-height: 1.25; }
+a { color: var(--teal); text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid #3f9aa1; outline-offset: 3px; border-radius: 6px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+.in { max-width: 75rem; margin-inline: auto; padding-inline: var(--edge); }
+.say { font-size: clamp(1.15rem, 1.7vw, 1.4rem); line-height: 1.42; color: var(--soft); max-width: 38rem; text-wrap: pretty; letter-spacing: -.01em; }
+.pill { display: inline-flex; align-items: center; justify-content: center; min-height: 3.1rem; padding: .5rem 1.6rem; border: 0; border-radius: 99rem; background: var(--ink); color: #fff; font-weight: 600; text-decoration: none; }
+.pill:hover { background: #3a3d3f; }
+.watch { display: inline-flex; align-items: center; min-height: 2.75rem; gap: .5rem; font-weight: 560; text-decoration: none; }
+.watch:hover { text-decoration: underline; }
+.watch svg { width: .8rem; height: .95rem; fill: currentColor; }
+.night { background: var(--night); color: var(--pale); }
+.night .say { color: var(--dim); }
+.night a:not(.pill) { color: #a9d6d8; }
+.phone-only { display: none; }
+@media (hover: none), (pointer: coarse) { .mac-only { display: none !important; } .phone-only { display: revert; } a.phone-only { display: inline-flex; } }
 
-/* Himmel und Berge */
-.hero { position: relative; overflow: hidden; background: linear-gradient(var(--sky), var(--haze) 62%); }
-.scene { position: absolute; inset: auto 0 -1px; width: 100%; height: 20rem; }
-.sun, .stars { position: absolute; }
-.sun { width: 6rem; aspect-ratio: 1; border-radius: 50%; background: var(--sun); right: -1rem; top: -1.1rem; opacity: .9; }
-.stars { inset: 0 0 auto; width: 100%; height: 26rem; fill: #fff; opacity: var(--star); }
-.hero .wrap { position: relative; padding-block: max(1.25rem, env(safe-area-inset-top)) 3rem; }
-.top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 2.2rem; }
-.top nav { display: none; gap: 1.6rem; }
-.top nav a { color: var(--ink); font-weight: 560; min-height: 2.75rem; display: inline-flex; align-items: center; }
-.brand { display: flex; align-items: center; gap: .55rem; font-weight: 680; font-size: 1.15rem; letter-spacing: -.01em; }
-.brand img { width: 2.6rem; height: 2.6rem; margin: -.2rem; }
-.lead { margin-top: 1.1rem; font-size: 1.2rem; line-height: 1.45; max-width: 31rem; text-wrap: pretty; }
-.actions { margin-top: 1.7rem; display: grid; gap: .8rem; max-width: 25rem; }
-.button {
-  display: flex; align-items: center; justify-content: center; min-height: 3.5rem; padding: .7rem 1.6rem;
-  border-radius: 1rem; background: var(--amber); color: #0d2a31;
-  font-size: 1.2rem; font-weight: 680; letter-spacing: -.01em; text-decoration: none;
-}
-.button:hover, .button:active { background: var(--amber-press); }
-.hero .button:focus-visible, .hero a:focus-visible, .hero button:focus-visible { outline-color: var(--ink); }
-.quiet { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
-.quiet a, .quiet button {
-  display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0; border: 0; background: none;
-  color: var(--ink); font: inherit; font-weight: 560; text-decoration: underline; text-underline-offset: .2em; cursor: pointer;
-}
-.note { font-size: 1rem; max-width: 27rem; }
-.status { overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; }
-.status::before { content: "Copy this link: "; }
-.status:empty { display: none; }
-.on-mac { display: none; }
+/* Kopf */
+.bar { position: sticky; top: .75rem; z-index: 5; height: 0; }
+.bar > div { display: flex; align-items: center; gap: .4rem; width: min(61rem, 100% - 1.5rem); height: 3.25rem; margin-inline: auto; padding: 0 .4rem 0 1rem; border-radius: 99rem; background: rgba(255, 255, 255, .93); -webkit-backdrop-filter: saturate(1.6) blur(18px); backdrop-filter: saturate(1.6) blur(18px); box-shadow: 0 0 0 1px rgba(0, 0, 0, .07), 0 .6rem 1.8rem rgba(0, 0, 0, .07); }
+.bar a { color: var(--ink); text-decoration: none; }
+.brand { display: flex; align-items: center; gap: .55rem; margin-right: auto; font-weight: 640; letter-spacing: -.01em; }
+.brand img { width: 1.7rem; height: 1.7rem; border-radius: .4rem; }
+.bar .link { padding: .6rem .7rem; font-size: .92rem; color: var(--soft); }
+.bar .link:hover { color: var(--ink); }
+.bar .tip, .bar .get-it { display: inline-flex; align-items: center; min-height: 2.45rem; padding: 0 1.05rem; border-radius: 99rem; font-size: .92rem; font-weight: 600; gap: .4rem; white-space: nowrap; }
+.bar .tip { background: var(--amber); color: #2a1c08; }
+.bar .tip svg { width: 1.05rem; height: 1.3rem; }
+.bar .get-it { background: var(--ink); color: #fff; }
+@media (max-width: 52rem) { .bar .link { display: none; } }
 
-/* App-Fenster und Standbilder */
-.window { display: block; overflow: hidden; border-radius: 1.8% / 2.87%; background: #1d1d1d; box-shadow: 0 0 0 1px rgb(255 255 255 / .12), 0 1.6rem 3rem -1.2rem rgb(3 22 30 / .6); }
-.window img { width: 100%; height: auto; }
-.rise { position: relative; margin-top: 3.4rem; }
-.rise .window { position: relative; }
-.sun { width: 6rem; right: 7%; top: -2.4rem; }
-.still { position: relative; display: block; border-radius: 1rem; overflow: hidden; }
-.still img { width: 100%; height: auto; }
-.disc { position: absolute; inset: 0; margin: auto; width: 4.6rem; height: 4.6rem; border-radius: 50%; background: var(--amber); display: grid; place-items: center; }
-.disc svg { width: 1.7rem; margin-left: .3rem; fill: #0d2a31; }
-.still:hover .disc { background: var(--amber-press); }
-.watch { display: inline-flex; align-items: center; gap: .55rem; min-height: 2.75rem; font-weight: 600; }
-.watch svg { width: .8rem; fill: currentColor; flex: none; }
+/* Einstieg: das Programm bei der Arbeit */
+.race { position: relative; }
+.theatre { position: relative; overflow: hidden; padding-top: 6.6rem; }
+.pitch { display: grid; gap: 1.5rem 3rem; align-items: center; }
+h1 { font-size: clamp(3rem, 5.1vw, 5.6rem); }
+.pitch .say { max-width: 30rem; margin-top: 1.4rem; }
+.act { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1.4rem; margin-top: 1.4rem; }
+.fine { font-size: .92rem; color: var(--soft); }
+.act ~ .fine { margin-top: .7rem; }
+.night .fine { color: var(--dim); }
+.slot { display: none; aspect-ratio: 2200 / 1380; }
+.app { margin-top: 2.6rem; }
+.app figure { margin: 0; }
+.app img { width: 100%; border-radius: 1.5% / 2.4%; }
+.app > div { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--edge); padding: 0 var(--edge) 3.5rem; scrollbar-width: none; }
+.app > div::-webkit-scrollbar { display: none; }
+.app figure { flex: none; width: min(93%, 60rem); scroll-snap-align: start; }
+.app figure img { box-shadow: 0 1.4rem 2.4rem -1rem rgba(0, 0, 0, .35); }
+.app figcaption { margin-top: 1.3rem; font-weight: 600; letter-spacing: -.01em; }
+.why { display: none; }
+.live .race { height: 520vh; }
+.live .theatre { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 40rem; padding: 0; }
+.live .slot { display: block; }
+.live .pitch { position: absolute; inset: 4.5rem 0 1rem; align-content: center; }
+.live .app { aspect-ratio: 2200 / 1380; border-radius: 1.5% / 2.4%; position: absolute; left: 50%; top: 50%; margin: 0; width: min(94vw, 80rem, (100svh - 12rem) * 1.594); transform: translate(-50%, -50%); }
+.live .app > div { display: block; overflow: visible; padding: 0; position: absolute; inset: 0; transform-origin: 0 0; will-change: transform; border-radius: inherit; box-shadow: 0 2.2rem 4.5rem -1.2rem rgba(0, 0, 0, .38), 0 .3rem 1rem rgba(0, 0, 0, .1); }
+.live .app figure { position: absolute; inset: 0; width: 100%; }
+.live .app figure img { height: 100%; box-shadow: none; }
+.live .app figcaption { display: none; }
+.live .app figure + figure { opacity: .001; transition: opacity .28s; }
+.live .app .on { opacity: 1 !important; }
+.live .app figure + figure, .live .pitch { will-change: opacity; }
+.live .why { display: grid; position: absolute; left: 0; right: 0; bottom: 1.6rem; padding-inline: var(--edge); text-align: center; font-size: clamp(1.15rem, 2vw, 1.6rem); font-weight: 600; letter-spacing: -.018em; }
+.why span { grid-area: 1 / 1; opacity: 0; transition: opacity .28s; } .why .on { opacity: 1; }
+@media (min-width: 56rem) {
+  .live .pitch { grid-template-columns: minmax(0, 4.3fr) minmax(0, 7.7fr); column-gap: 2.2rem; max-width: 104rem; padding-left: clamp(2rem, 4vw, 4rem); padding-right: clamp(1.5rem, 3vw, 3rem); }
+}
+@media (max-width: 55.99rem) {
+  .live .race { height: 460vh; }
+  .live .pitch { inset: 5.4rem 0 1.4rem; align-content: safe center; row-gap: 2rem; }
+  .live .slot { margin-inline: calc(var(--edge) * -.6); }
+  .live .why { bottom: auto; top: calc(50% + min(47vw, 80rem) * .63 + 1.6rem); }
+}
+@media (max-width: 22rem) { .race .fine { display: none !important; } }
+@media (max-width: 40rem) { .live .pitch { row-gap: 1.2rem; } .pitch .say { font-size: 1.08rem; margin-top: .9rem; } .act { margin-top: .9rem; } .act ~ .fine { margin-top: .3rem; } }
 
-/* Selbst aussortieren */
-.try { display: grid; gap: 1.6rem; }
-.try > div:first-child > p { margin-top: .8rem; color: var(--soft); max-width: 34rem; }
-kbd { font: inherit; font-weight: 680; font-size: .85em; color: var(--ink); border: 1px solid var(--line); border-bottom-width: 3px; border-radius: .4rem; padding: .05rem .45rem; background: var(--land); }
-.cull { background: #1b1d1e; color: #f2f5f5; border-radius: 1.2rem; overflow: hidden; }
-.cull:focus-visible { outline-offset: 4px; }
-.stage { position: relative; aspect-ratio: 4 / 3; overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
-.stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #0c0d0d; -webkit-user-drag: none; }
-.stage img.go-keep { transform: translateX(110%) rotate(7deg); }
-.stage img.go-reject { transform: translateX(-110%) rotate(-7deg); }
-.stage img.go-keep, .stage img.go-reject { transition: transform .28s ease-in; }
-.hint { padding: .8rem 1rem 0; min-height: 3.6rem; font-size: 1rem; line-height: 1.35; }
-.hint b { color: #62d6c2; font-weight: 680; } .hint b.check { color: #ffb55e; } .hint b.fine { color: #c3cacb; }
-.keys { display: grid; grid-template-columns: 1fr 1fr auto; gap: .6rem; padding: .8rem 1rem 1rem; }
-.keys button { min-height: 3rem; border: 0; border-radius: .7rem; background: #35393b; color: #fff; font: inherit; font-weight: 640; cursor: pointer; padding: 0 1rem; }
-.keys button:hover { background: #454a4d; }
-.keys button:disabled { opacity: .45; cursor: default; }
-.keys small { font-size: .85em; font-weight: 500; opacity: .75; margin-left: .3rem; }
-.cull :focus-visible { outline-color: #ffb55e; }
-.strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: .35rem; padding: 0 1rem 1rem; }
-.strip img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: .3rem; opacity: .55; border: 2px solid transparent; }
-.strip img.now { opacity: 1; border-color: #4a90ff; }
-.strip img.keep { opacity: 1; border-color: #5fcf72; }
-.strip img.reject { opacity: .25; border-color: #f0584f; }
-.done { position: absolute; inset: 0; background: #1b1d1e; display: grid; align-content: center; justify-items: center; text-align: center; gap: .9rem; padding: 1.2rem; }
+/* Aussage */
+.vow { padding-block: clamp(6rem, 14vw, 11rem); }
+.vow p { font-size: clamp(2rem, 5vw, 4rem); font-weight: 650; line-height: 1.1; letter-spacing: -.032em; text-wrap: balance; }
+
+/* Kapitel */
+.chap { padding-block: clamp(4.5rem, 10vw, 8.5rem); }
+.chap header { display: grid; gap: 1.1rem; margin-bottom: clamp(2.2rem, 5vw, 4rem); }
+.mist { background: var(--mist); }
+.big { border-radius: clamp(.9rem, 2vw, 1.75rem); overflow: hidden; background: #1c1c1c; }
+.big img { width: 100%; }
+.big + .watch { margin-top: 1rem; }
+.night .big { box-shadow: 0 0 0 1px #2d3032; }
+.split { display: grid; gap: 2.5rem; align-items: center; }
+.split header { margin: 0; }
+.duo { display: flex; align-items: flex-start; justify-content: center; gap: clamp(.8rem, 4vw, 3.5rem); }
+.duo img { width: min(43vw, 18.5rem); border: .45rem solid #0b0d0e; border-radius: clamp(1.4rem, 4vw, 2.7rem); background: #0b0d0e; }
+.duo img + img { margin-top: clamp(2rem, 7vw, 5.5rem); }
+.mid { text-align: center; justify-items: center; }
+@media (min-width: 60rem) { .split { grid-template-columns: 1fr 1.25fr; gap: 5rem; } .split h2 { font-size: clamp(2.5rem, 4.9vw, 4.25rem); } }
+
+/* Ausprobieren */
+.cull { border-radius: 1.5rem; }
+.stage { position: relative; aspect-ratio: 3 / 2; border-radius: clamp(.9rem, 2vw, 1.75rem); overflow: hidden; background: #101112; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.stage > img { width: 100%; height: 100%; object-fit: contain; }
+.go-keep, .go-reject { transition: transform .26s ease-in, opacity .26s; opacity: 0; }
+.go-keep { transform: translateX(60%) rotate(7deg); } .go-reject { transform: translateX(-60%) rotate(-7deg); }
+.done { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: .9rem; padding: 1.5rem; text-align: center; color: var(--pale); }
 .done[hidden] { display: none; }
-.done strong { font-size: clamp(1.5rem, 5vw, 2.3rem); letter-spacing: -.025em; line-height: 1.1; font-weight: 720; }
-.done p { max-width: 26rem; color: #c3cacb; }
+.done strong { font-size: clamp(1.5rem, 3.5vw, 2.4rem); letter-spacing: -.025em; line-height: 1.15; }
+.done p { color: var(--dim); max-width: 26rem; }
+.hint { min-height: 1.6rem; margin-top: 1.1rem; text-align: center; color: var(--soft); }
+.hint b { color: var(--teal); } .hint b.check { color: #a55408; }
+.keys { display: flex; justify-content: center; gap: .6rem; margin-top: .9rem; }
+.keys button { min-height: 3rem; padding: 0 1.4rem; border: 0; border-radius: 99rem; background: #e5e7e8; font-weight: 600; }
+.keys #keep { background: var(--ink); color: #fff; }
+.keys button:disabled { opacity: .4; cursor: default; }
+.keys small { margin-left: .5rem; font-size: .85rem; opacity: .7; }
+.strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: .4rem; max-width: 30rem; margin: 1.3rem auto 0; }
+.strip img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: .35rem; opacity: .5; }
+.strip .now { opacity: 1; box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--teal); }
+.strip .keep { opacity: 1; box-shadow: inset 0 0 0 1px, 0 .25rem 0 #2c9a5d; } .strip .reject { opacity: .25; }
+kbd { font: inherit; font-weight: 640; color: var(--ink); }
 
-/* Fünf Funktionen, eine Bühne */
-.tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.3rem 0 1.4rem; }
-.tabs button { min-height: 2.75rem; padding: 0 1rem; border: 1px solid var(--line); border-radius: .7rem; background: none; color: var(--ink); font: inherit; font-size: 1rem; font-weight: 600; cursor: pointer; }
-.tabs button[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: var(--land); }
-.panel + .panel { margin-top: 3rem; }
-.js .panel + .panel { margin-top: 0; }
-.panel h3 { margin-top: 1.3rem; }
-.panel p { margin-top: .4rem; color: var(--soft); max-width: 38rem; text-wrap: pretty; }
-.panel .window, .panel .still { width: 100%; }
+/* Karten zum Wischen */
+.more { padding-block: clamp(4.5rem, 10vw, 8.5rem); }
+.row { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 2.5rem; }
+.nudge { display: flex; gap: .6rem; }
+.nudge button { width: 3rem; height: 3rem; border: 0; border-radius: 50%; background: var(--mist); display: grid; place-items: center; }
+.nudge button:disabled { opacity: .35; cursor: default; }
+.nudge svg { width: 1.1rem; fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.reel { --side: max(var(--edge), (100% - 75rem) / 2 + var(--edge)); display: flex; gap: 1.25rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--side); padding-inline: var(--side); scrollbar-width: none; }
+.reel::-webkit-scrollbar { display: none; }
+.card { flex: none; width: min(82vw, 29rem); scroll-snap-align: start; }
+.card .pic { height: min(70vw, 24rem); display: grid; place-items: center; overflow: hidden; border-radius: 1.5rem; background: #1d1d1d; }
+.card h3 { margin-top: 1.2rem; }
+.card p { color: var(--soft); max-width: 26rem; }
+.pic.fill { background: #000; } .pic.fill img { width: 100%; height: 100%; object-fit: contain; }
+.pic.wide { background: #1e1e1e; } .pic.wide img { width: 100%; }
+.pic.fit img { width: 88%; }
+.pic.tap { background: #1e1e1e; grid-auto-flow: column; gap: 1rem; align-content: center; justify-content: center; }
+.tap span { display: grid; place-items: center; width: clamp(4rem, 17vw, 5.8rem); aspect-ratio: 1; border-radius: 1.1rem; background: #fff; box-shadow: 0 .4rem 0 #0a0a0b; font-size: 2.1rem; font-weight: 600; }
+.groups { display: grid; gap: 2.6rem 1.25rem; margin-top: clamp(3.5rem, 7vw, 6rem); }
+.groups h3 { margin-bottom: .9rem; }
+.groups ul { padding: 0 1.1rem; list-style: none; border-radius: 1.25rem; background: var(--mist); }
+.item { display: grid; grid-template-columns: 1.6rem 1fr auto; gap: 0 .95rem; align-items: center; min-height: 5.6rem; padding-block: .95rem; color: inherit; text-decoration: none; }
+.groups li + li { border-top: 1px solid var(--line); }
+.item > svg { width: 1.6rem; fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.item strong { display: block; font-weight: 620; letter-spacing: -.01em; line-height: 1.3; }
+.item span span { display: block; margin-top: .15rem; font-size: .95rem; line-height: 1.38; color: var(--soft); text-wrap: pretty; }
+.item i { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px var(--line); }
+.item i svg { width: .62rem; margin-left: .12rem; fill: var(--ink); }
+a.item:hover i { background: var(--ink); } a.item:hover i svg { fill: #fff; }
+@media (min-width: 62rem) { .groups { grid-template-columns: repeat(3, 1fr); } .groups section { display: grid; grid-template-rows: auto 1fr; } .groups ul { display: grid; grid-auto-rows: 1fr; } .groups li { display: grid; } .item { min-height: 6.6rem; } }
+@media (min-width: 40rem) and (max-width: 61.99rem) { .groups { max-width: 44rem; } .item { min-height: 4.6rem; } }
 
-@media (max-width: 359px) { .beer-link svg { display: none; } .beer-link { padding-inline: .7rem !important; font-size: .95rem !important; } }
-/* Handy-Ansicht */
-.phones { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; max-width: 40rem; }
-.phones img { width: 100%; height: auto; border-radius: 1.3rem; border: 1px solid #3a3a3d; }
-.fold .shot { margin-top: .7rem; }
-.shot img { width: 100%; max-width: 32rem; height: auto; border-radius: .8rem; }
+/* Laden */
+.get { text-align: center; }
+.get .in { display: grid; justify-items: center; gap: 1.3rem; }
+.get .icon { width: 7rem; height: 7rem; border-radius: 1.6rem; }
+.get .pill { min-height: 3.5rem; padding-inline: 2.2rem; font-size: 1.15rem; }
+.help { width: 100%; max-width: 44rem; margin-top: 3rem; text-align: left; }
+details { border-top: 1px solid var(--line); } details:last-child { border-bottom: 1px solid var(--line); }
+summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; padding-block: .8rem; font-size: 1.15rem; font-weight: 600; cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; flex: none; width: .6rem; height: .6rem; margin: -.3rem .3rem 0 0; border: solid var(--soft); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+[open] > summary::after { transform: rotate(225deg); margin-top: .3rem; }
+details > div { padding-bottom: 1.6rem; color: var(--soft); } details ol, details ul { padding-left: 1.3rem; } details li { padding-block: .3rem; } details p + ol { margin-top: .8rem; }
+details strong { color: var(--ink); font-weight: 600; }
 
 /* Bier */
-.top { gap: .8rem 1.6rem; }
-.beer-link { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: 0 1rem 0 .8rem; border-radius: .8rem; background: #0d2a31; color: #fff; font-weight: 640; text-decoration: none; white-space: nowrap; }
-.beer-link svg { width: 1.15rem; height: 1.45rem; }
-.beer { margin-top: 5rem; padding: 2rem 1.4rem; border-radius: 1.6rem; background: #17474f; color: #fff; display: grid; gap: 1.2rem; }
-.beer > svg { width: 5.5rem; }
-.beer p { margin-top: .7rem; max-width: 34rem; color: #d5e8e6; text-wrap: pretty; }
-.beer .button { margin-top: 1.4rem; }
-.beer .small { font-size: .95rem; }
+.beer { background: var(--night); color: var(--pale); }
+.beer .in { display: grid; gap: 2rem; align-items: center; }
+.beer svg { width: clamp(8rem, 22vw, 17rem); }
+.beer .say { color: var(--dim); margin-block: 1.2rem 1.8rem; }
+.beer .pill { background: var(--amber); color: #2a1c08; min-height: 3.5rem; padding-inline: 2rem; font-size: 1.15rem; } .beer .pill:hover { background: #ffc883; }
+.beer .fine { color: var(--dim); margin-top: .9rem; }
+@media (min-width: 48rem) { .beer .in { grid-template-columns: auto 1fr; gap: 6rem; } }
 
-/* Aufklappen */
-.fold { border-top: 1px solid var(--line); }
-.fold:last-of-type { border-bottom: 1px solid var(--line); }
-.fold summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 0 1rem; align-items: center; padding-block: 1rem; }
-.fold summary::-webkit-details-marker { display: none; }
-.fold summary strong { font-size: 1.15rem; font-weight: 680; letter-spacing: -.01em; }
-.fold summary span { grid-column: 1; color: var(--soft); font-size: 1rem; line-height: 1.4; }
-.fold summary::after { content: ""; grid-area: 1 / 2 / span 2 / 3; width: .6rem; height: .6rem; margin-right: .3rem; border: solid var(--soft); border-width: 0 2px 2px 0; transform: rotate(45deg); }
-.fold[open] summary::after { transform: rotate(225deg); }
-.fold > div { padding-bottom: 1.8rem; }
-.folds { margin-top: 1.5rem; }
-.fold dl { margin: 0; display: grid; gap: 1.1rem; }
-.fold dt { font-weight: 660; }
-.fold dd { margin: .1rem 0 0; color: var(--soft); max-width: 36rem; text-wrap: pretty; }
-.fold .watch { font-size: 1rem; }
-.fold .why, .fold > div > p { margin: 0 0 1rem; color: var(--soft); max-width: 40rem; }
-.fold ul { margin: 0; padding-left: 1.2rem; }
-.fold .steps { margin-top: 1.4rem; }
-.fold .steps li:last-child { padding-bottom: 0; }
+footer { padding-block: 3rem 4rem; background: var(--mist); font-size: .92rem; color: var(--soft); }
+footer nav { display: flex; flex-wrap: wrap; gap: 0 1.6rem; margin-bottom: 1.2rem; }
+footer nav a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--ink); }
+footer p { max-width: 46rem; margin-top: .5rem; }
 
-.get > p { margin-top: .8rem; color: var(--soft); max-width: 40rem; }
-.get .actions { margin-top: 1.5rem; }
-
-dialog { border: 0; padding: 0; background: #0c1113; color: #fff; border-radius: 1rem; width: min(100vw - 1.5rem, 64rem, (100dvh - 7rem) * 1.7778); max-width: none; }
-dialog::backdrop { background: rgb(3 14 20 / .8); }
-dialog header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .4rem .4rem .4rem 1.1rem; }
-dialog h2 { font-size: 1.1rem; letter-spacing: -.01em; }
-dialog button { min-height: 2.75rem; padding: 0 1rem; border: 0; border-radius: .7rem; background: #2b3336; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
-dialog button:focus-visible { outline-color: var(--amber); }
-dialog video { width: 100%; aspect-ratio: 16 / 9; }
-dialog.tall { width: min(100vw - 1.5rem, (100dvh - 7rem) * .5625); }
-dialog.tall video { aspect-ratio: 9 / 16; }
-.sheet { border-radius: 1.3% / 1.6%; max-width: 46rem; }
-.crop { border-radius: .8rem; }
-@media (min-width: 600px) { .crop { border-radius: 1.8% / 2.87%; } }
-
-section { padding-block: 4.5rem 0; }
-.steps { list-style: none; padding: 0; counter-reset: s; }
-.steps li { counter-increment: s; position: relative; padding: 0 0 1.6rem 3.4rem; }
-.steps li::before {
-  content: counter(s); position: absolute; left: 0; top: -.2rem; width: 2.2rem; height: 2.2rem; border-radius: 50%;
-  background: var(--near); color: #fff; display: grid; place-items: center; font-weight: 680;
-}
-.steps li:not(:last-child)::after { content: ""; position: absolute; left: 1.05rem; top: 2.3rem; bottom: .5rem; width: 2px; background: var(--line); }
-.steps strong { font-weight: 680; }
-
-.soft { color: var(--soft); }
-
-footer { margin-top: 5rem; border-top: 1px solid var(--line); padding-block: 2rem max(2.5rem, env(safe-area-inset-bottom)); font-size: .95rem; color: var(--soft); }
-footer nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-bottom: 1rem; }
-footer nav a { min-height: 2.75rem; display: inline-flex; align-items: center; }
-footer p { max-width: 46rem; }
-footer p + p { margin-top: .6rem; }
-
-/* Breit genug für zwei Spalten */
-@media (min-width: 800px) {
-  section { padding-block-start: 6rem; }
-  .scene { height: 27rem; }
-  .sun { width: 9rem; right: 3%; top: -3.1rem; }
-  .hero .wrap { padding-block: 1.6rem 5rem; }
-  .top { margin-bottom: 3.2rem; }
-  .top nav { display: flex; }
-  .copy { display: grid; grid-template-columns: 1.15fr 1fr; gap: 0 4rem; align-items: end; }
-  .hero .lead { margin-top: 0; }
-  .rise { margin-top: 3.2rem; }
-  .hero .actions { margin-top: 1.4rem; }
-  .try { grid-template-columns: 1fr 1.35fr; gap: 4rem; align-items: center; }
-  .beer-link { order: 2; }
-  .phones { gap: 2rem; }
-  .phones img { border-radius: 2.2rem; }
-  .top nav { margin-left: auto; }
-  .beer { margin-top: 6rem; padding: 3rem 3.5rem; grid-template-columns: auto 1fr; gap: 3.5rem; align-items: center; }
-  .beer > svg { width: 10rem; }
-  .beer .button { display: inline-flex; padding-inline: 2.4rem; }
-  .fold dl { display: block; columns: 2; column-gap: 3rem; }
-  .fold dl > div { break-inside: avoid; padding-bottom: 1.6rem; }
-}
-.on-mac-text, .keys small { display: none; }
-@media (hover: hover) and (pointer: fine) { .on-mac-text { display: block; } .keys small { display: inline; } .on-phone-text { display: none; } }
-/* Maus oder Trackpad: Rechner, also zählt der Download */
-@media (hover: hover) and (pointer: fine) and (min-width: 600px) {
-  .on-phone { display: none; }
-  .on-mac { display: grid; }
-  .on-mac .button { justify-self: start; padding-inline: 2.4rem; }
-}
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .stage img.go-keep, .stage img.go-reject { transition: none; } }
+dialog { width: min(92vw, 68rem); max-height: 92vh; padding: 0; border: 0; border-radius: 1.2rem; background: #101112; color: var(--pale); overflow: hidden; }
+dialog.tall { width: min(92vw, 24rem); }
+dialog::backdrop { background: rgba(0, 0, 0, .72); }
+dialog header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .7rem .7rem .7rem 1.2rem; }
+dialog h2 { font-size: 1.05rem; letter-spacing: -.01em; line-height: 1.3; }
+dialog button { min-height: 2.75rem; padding: 0 1.1rem; border: 0; border-radius: 99rem; background: #303335; }
+dialog video { display: block; width: 100%; max-height: calc(92vh - 4.2rem); background: #000; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .go-keep, .go-reject { transition: none; } }
 </style>
 </head>
 <body>
-<header class="hero">
-  <svg class="stars" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><circle cx="60" cy="70" r="2"/><circle cx="455" cy="42" r="2.2"/><circle cx="640" cy="28" r="2"/><circle cx="790" cy="66" r="1.5"/><circle cx="860" cy="210" r="1.7"/><circle cx="930" cy="36" r="2"/><circle cx="1090" cy="250" r="1.6"/><circle cx="1150" cy="60" r="2"/></svg>
-  <svg class="scene" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true">
-    <path style="fill:var(--far)" d="M0 190 130 80 230 170 370 30 520 180 640 95 760 190 910 50 1040 160 1130 100 1200 150V400H0Z"/>
-    <path style="fill:var(--mid)" d="M0 250C120 180 220 190 340 245S560 290 700 225 950 190 1200 260V400H0Z"/>
-    <path style="fill:var(--near)" d="M0 310C180 260 330 330 520 305S860 250 1200 325V400H0Z"/>
-    <path style="fill:var(--land)" d="M0 372C240 335 420 385 640 365S1000 340 1200 372V400H0Z"/>
-  </svg>
-  <div class="wrap">
-    <div class="top">
-      <p class="brand"><img src="icon.png" alt="" width="42" height="42">MaiPhoto</p>
-      <a class="beer-link" href="https://ko-fi.com/thienmai"><svg viewBox="0 0 120 150" aria-hidden="true"><path d="M88 58h12a14 14 0 0 1 14 14v24a14 14 0 0 1-14 14H86" fill="none" stroke="#e3f3f0" stroke-width="9"/><path d="M14 44h76l-5 92a8 8 0 0 1-8 8H27a8 8 0 0 1-8-8Z" fill="#ffb55e"/><path d="M34 66l3 60M52 66v60M70 66l-3 60" stroke="#e8963a" stroke-width="5" stroke-linecap="round"/><path d="M10 46a15 15 0 0 1 12-24 20 20 0 0 1 36-8 17 17 0 0 1 28 9 13 13 0 0 1 8 23c-6 5-13 1-17 3-5 3-3 17-10 17s-5-14-11-16-9 4-16 3-9-5-15-4-10 1-15-3Z" fill="#fffaf0"/></svg>Buy me a beer</a>
-      <nav aria-label="On this page"><a href="#features">Features</a><a href="#try">Try it</a><a href="#more">More</a><a href="#open">First start</a></nav>
-    </div>
-    <div class="copy">
-      <h1>May the best frame win.</h1>
+<div class="bar"><div>
+  <a class="brand" href="#top"><img src="icon.png" alt="" width="42" height="42">MaiPhoto</a>
+  <a class="link" href="#features">Features</a><a class="link" href="#try">Try it</a><a class="link" href="#open">First start</a>
+  <a class="tip" href="https://ko-fi.com/thienmai"><svg viewBox="0 0 120 150" aria-hidden="true"><path d="M88 58h12a14 14 0 0 1 14 14v24a14 14 0 0 1-14 14H86" fill="none" stroke="#fffaf0" stroke-width="9"/><path d="M14 44h76l-5 92a8 8 0 0 1-8 8H27a8 8 0 0 1-8-8Z" fill="#f0a545"/><path d="M34 66l3 60M52 66v60M70 66l-3 60" stroke="#d1822a" stroke-width="5" stroke-linecap="round"/><path d="M10 46a15 15 0 0 1 12-24 20 20 0 0 1 36-8 17 17 0 0 1 28 9 13 13 0 0 1 8 23c-6 5-13 1-17 3-5 3-3 17-10 17s-5-14-11-16-9 4-16 3-9-5-15-4-10 1-15-3Z" fill="#fffaf0"/></svg>Buy me a beer</a>
+  <a class="get-it mac-only" href="https://github.com/vannguyethung/maiphoto-app/releases/latest">Download</a>
+</div></div>
+
+<header class="race" id="top">
+  <div class="theatre">
+    <div class="pitch in">
       <div>
-      <p class="lead">A free Mac app that finds the best shot of a series, spots closed eyes and hands your picks to Lightroom Classic or DaVinci Resolve.</p>
-      <div class="actions on-phone">
-        <a class="button" id="send" href="mailto:?subject=MaiPhoto%20for%20my%20Mac&amp;body=Open%20this%20on%20your%20Mac%20to%20download%20MaiPhoto%3A%0A%0Ahttps%3A%2F%2Fgithub.com%2Fvannguyethung%2Fmaiphoto-app%2Freleases%2Flatest">Send to my Mac</a>
-        <p class="note">MaiPhoto runs on the Mac, not on your phone. Send yourself the link and open it there.</p>
-        <div class="quiet">
-          <button type="button" class="copy-link">Copy link</button>
-          <a href="promo.mp4" data-title="MaiPhoto in 68 seconds" data-tall>Watch the film</a>
+        <h1>May the best frame win.</h1>
+        <p class="say">MaiPhoto finds the best shot of a series, spots closed eyes and hands your picks to Lightroom Classic or DaVinci Resolve.</p>
+        <div class="act">
+          <a class="pill mac-only" href="https://github.com/vannguyethung/maiphoto-app/releases/latest">Download for Mac</a>
+          <a class="pill phone-only send" href="mailto:?subject=MaiPhoto%20for%20my%20Mac&amp;body=Open%20this%20on%20your%20Mac%20to%20download%20MaiPhoto%3A%0A%0Ahttps%3A%2F%2Fgithub.com%2Fvannguyethung%2Fmaiphoto-app%2Freleases%2Flatest">Send to my Mac</a>
+          <a class="watch" href="promo.mp4" data-title="MaiPhoto in 68 seconds" data-tall><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg>Watch the film</a>
         </div>
+        <p class="fine mac-only">Free. Needs Apple silicon and macOS 14 or newer.</p>
+        <p class="fine phone-only">Free. Runs on the Mac, not on your phone.</p>
       </div>
-      <div class="actions on-mac">
-        <a class="button" href="https://github.com/vannguyethung/maiphoto-app/releases/latest">Download for Mac</a>
-        <p class="note">Needs Apple silicon and macOS 14 or newer.</p>
-        <div class="quiet">
-          <a href="promo.mp4" data-title="MaiPhoto in 68 seconds" data-tall>Watch the film</a>
-          <button type="button" class="copy-link">Copy link</button>
-        </div>
-      </div>
-      <p class="note status" role="status"></p>
-      </div>
+      <div class="slot"></div>
     </div>
-    <div class="rise"><div class="sun" aria-hidden="true"></div><picture class="window"><img src="shots/single.webp" srcset="shots/single-m.webp 1200w, shots/single.webp 2200w" sizes="(min-width: 1180px) 68rem, 92vw" width="2200" height="1380" alt="MaiPhoto with a group photo of four colleagues. The panel on the right says: Suggested Keep, best of 5 similar ones, sharp, eyes open."></picture></div>
+    <div class="app"><div>
+      <figure><img src="img/view-grid.webp" width="2200" height="1380" alt="MaiPhoto on the Mac: a whole shoot as a grid. Many photos carry a suggestion, some are already kept or rejected. The panel on the right gives the reason."><figcaption>Your whole shoot, with suggestions.</figcaption></figure>
+      <figure><img src="img/view-faces.webp" width="2200" height="1380" alt="The faces of five similar photos side by side, closed eyes framed in red."><figcaption>Closed eyes stand out in red.</figcaption></figure>
+      <figure><img src="img/view-single.webp" width="2200" height="1380" alt="The suggested photo in full size: best of five similar ones, sharp, eyes open."><figcaption>The best of five. You decide.</figcaption></figure>
+    </div></div>
+    <p class="why" aria-hidden="true"><span>Your whole shoot, with suggestions.</span><span>Closed eyes stand out in red.</span><span>The best of five. You decide.</span></p>
   </div>
 </header>
 
-<main class="wrap">
-  <section id="features">
-    <h2>What it does for you</h2>
-    <div class="tabs" role="tablist" aria-label="Features" hidden><button type="button" role="tab" id="tab-blinks" aria-controls="blinks" aria-selected="true">Find blinks</button><button type="button" role="tab" id="tab-selection" aria-controls="selection" aria-selected="false" tabindex="-1">Get a selection</button><button type="button" role="tab" id="tab-video" aria-controls="video" aria-selected="false" tabindex="-1">Cut video</button><button type="button" role="tab" id="tab-presets" aria-controls="presets" aria-selected="false" tabindex="-1">Preview presets</button><button type="button" role="tab" id="tab-iphone" aria-controls="iphone" aria-selected="false" tabindex="-1">Swipe on iPhone</button></div>
-    <div class="panel" id="blinks"><picture class="window crop"><source media="(max-width: 599px)" srcset="shots/faces-s.webp" width="914" height="1140"><img src="shots/faces.webp" srcset="shots/faces-m.webp 1200w, shots/faces.webp 2200w" sizes="(min-width: 1180px) 68rem, 92vw" width="2200" height="1380" loading="lazy" alt="Five similar photos in columns with the four faces below. In four photos one person has closed eyes, framed in red or orange. The second photo is suggested: eyes open, 4 of 4."></picture><h3>Someone always blinks</h3><p>Every column is a photo, every row a person. Red means closed eyes, orange maybe closed. MaiPhoto suggests the photo where everyone looks.</p><a class="watch" href="watch/faces.mp4" data-title="Find the group photo where nobody blinks" aria-label="Watch: Find the group photo where nobody blinks"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg>Watch</a></div>
-    <div class="panel" id="selection"><picture class="window sheet"><img src="shots/suggest.webp" srcset="shots/suggest-m.webp 1100w, shots/suggest.webp 1713w" sizes="(min-width: 1180px) 68rem, 92vw" width="1713" height="1430" loading="lazy" alt="The window Suggest Selection with 21 of 51 photos, each with a reason."></picture><h3>Say how many you want</h3><p>Tight, generous or an exact number. Every photo comes with its reason, and nothing is kept until you confirm.</p><a class="watch" href="watch/suggest.mp4" data-title="Let MaiPhoto suggest a selection" aria-label="Watch: Let MaiPhoto suggest a selection"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg>Watch</a></div>
-    <div class="panel" id="video"><picture class="window"><img src="shots/video.webp" srcset="shots/video-m.webp 1200w, shots/video.webp 2200w" sizes="(min-width: 1180px) 68rem, 92vw" width="2200" height="1381" loading="lazy" alt="A clip of friends on a roof terrace. Two parts of the timeline are selected."></picture><h3>The best parts are already marked</h3><p>In longer clips, one key cuts them out. MaiPhoto also points out shaky, dark or silent parts. Then continue in DaVinci Resolve.</p><a class="watch" href="watch/best-moments.mp4" data-title="Cut out the best moments" aria-label="Watch: Cut out the best moments"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg>Watch</a></div>
-    <div class="panel" id="presets"><picture class="window crop"><source media="(max-width: 599px)" srcset="shots/presets-s.webp" width="1000" height="712"><img src="shots/presets.webp" srcset="shots/presets-m.webp 1200w, shots/presets.webp 2200w" sizes="(min-width: 1180px) 68rem, 92vw" width="2200" height="1381" loading="lazy" alt="A photo of a colorful street in MaiPhoto. The panel on the right shows it with six different presets, Cinema is selected."></picture><h3>Your Lightroom presets on your own photos</h3><p>Pick a favorite, straighten, set the exposure. It all goes to Lightroom Classic with your stars and colors. The preview comes close but is not identical.</p><a class="watch" href="watch/lightroom.mp4" data-title="Adjust, then hand over to Lightroom" aria-label="Watch the handover: Adjust, then hand over to Lightroom"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg>Watch the handover</a></div>
-    <div class="panel" id="iphone"><div class="phones"><img src="shots/phone-swipe.webp" width="700" height="1354" loading="lazy" alt="MaiPhoto on the phone: a photo is being swiped to the right, a green label says Keep."><img src="shots/phone-group.webp" width="700" height="1354" loading="lazy" alt="MaiPhoto on the phone with a group photo and the hint: Suggested Keep, best of 5 similar ones, sharp."></div><h3>Choose on the sofa</h3><p>Right to keep, left to reject, up for five stars. It runs in the browser on your own Wi-Fi with a password, no app needed.</p></div>
-  </section>
+<main>
+<section class="vow"><p class="in">Free. No account. No cloud.<br>And your originals stay unchanged.</p></section>
 
-  <section class="try" id="try">
-    <div>
-      <h2>Try it yourself</h2>
-      <p class="on-mac-text"><kbd>A</kbd> keeps, <kbd>S</kbd> rejects, <kbd>⌘Z</kbd> takes it back, just like in the app. Click the photo first.</p>
-      <p class="on-phone-text">Swipe right to keep, left to reject. The hints are real ones from MaiPhoto.</p>
-    </div>
-    <div class="cull" id="cull" tabindex="0" role="group" aria-label="Sort six photos. A keeps, S rejects.">
-      <div class="stage"><img src="cull/1.jpg" alt="A village on a hillside" draggable="false" id="photo">
-        <div class="done" hidden><strong></strong><p>In MaiPhoto, the ones you kept now go to Lightroom Classic or a folder of JPEGs.</p><button type="button" class="button" id="again">Start over</button></div>
-      </div>
-      <p class="hint" aria-live="polite"><b>Keep?</b> No face, subject sharp</p>
-      <div class="keys"><button type="button" id="reject">Reject<small>S</small></button><button type="button" id="keep">Keep<small>A</small></button><button type="button" id="undo" disabled>Undo</button></div>
-      <div class="strip" aria-hidden="true"><img src="cull/1.jpg" alt="" loading="lazy"><img src="cull/2.jpg" alt="" loading="lazy"><img src="cull/3.jpg" alt="" loading="lazy"><img src="cull/4.jpg" alt="" loading="lazy"><img src="cull/5.jpg" alt="" loading="lazy"><img src="cull/6.jpg" alt="" loading="lazy"></div>
-    </div>
-  </section>
+<section class="chap mist" id="features"><div class="in">
+  <header><h2>Someone always blinks.</h2><p class="say">Every column is a photo, every row a person. Red means closed eyes, orange maybe closed. MaiPhoto suggests the photo where everyone looks.</p></header>
+  <picture class="big" style="display:block"><source media="(max-width: 40rem)" srcset="img/faces-s.webp" width="914" height="1140"><img src="img/faces.webp" width="1530" height="1165" loading="lazy" alt="Five similar photos in columns with the four faces below. In four photos one person has closed eyes, framed in red or orange. The second photo is suggested: eyes open, 4 of 4."></picture>
+  <a class="watch" href="watch/faces.mp4" data-title="Find the group photo where nobody blinks" aria-label="Watch: Find the group photo where nobody blinks"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg>Watch how it works</a>
+</div></section>
 
-  <section id="more">
-    <h2>And the rest</h2>
-    <div class="folds">
-      <details class="fold"><summary><strong>Before you choose</strong><span>Import, camera clocks, RAW and JPEG, film recipes</span></summary><div><dl><div><dt>Import that checks itself</dt><dd>Copies from the card, to a second drive if you like, and verifies every copy.</dd><a class="watch" href="watch/start.mp4" data-title="Import that checks itself" aria-label="Watch: Import that checks itself"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg>Watch</a></div><div><dt>Two cameras in the right order</dt><dd>Find the same moment on both and everything lines up.</dd><a class="watch" href="watch/camera-clocks.mp4" data-title="Two cameras in the right order" aria-label="Watch: Two cameras in the right order"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg>Watch</a></div><div><dt>RAW and JPEG as one photo</dt><dd>One decision counts for both, even in separate folders.</dd></div><div><dt>Film simulation and recipe</dt><dd>Filter and group Fujifilm photos by look.</dd></div></dl></div></details>
-      <details class="fold"><summary><strong>While you choose</strong><span>Keyboard, compare, focus check, people, chapters</span></summary><div><dl><div><dt>Everything on the keyboard</dt><dd>Keep, reject, stars, colors. Every key can be changed.</dd></div><div><dt>A whole series side by side</dt><dd>Compare up to 12 photos.</dd><dd class="shot"><img src="shots/series.webp" width="1100" height="869" loading="lazy" alt="Ten similar photos of a running dog side by side, each with a focus rating. One is suggested."></dd></div><div><dt>Focus check</dt><dd>Perfect, good, soft or missed, also as a filter.</dd></div><div><dt>Everyone in your photos</dt><dd>Groups faces by person, so you find every photo of someone.</dd><dd class="shot"><img src="shots/people.webp" width="1100" height="179" loading="lazy" alt="Eight people found in the photos, each with a name field and the number of photos."></dd></div><div><dt>Chapters and gaps</dt><dd>Shows which parts of the day have no keepers yet.</dd><a class="watch" href="watch/gap-check.mp4" data-title="Chapters and gaps" aria-label="Watch: Chapters and gaps"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg>Watch</a></div><div><dt>Your taste</dt><dd>Learns from finished shoots, if you want it to.</dd></div></dl></div></details>
-      <details class="fold"><summary><strong>When you’re done</strong><span>JPEGs, straighten, stills, LUTs, disk space, statistics</span></summary><div><dl><div><dt>JPEGs for clients and the web</dt><dd>Several sizes at once, with your logo and copyright.</dd><dd class="shot"><img src="shots/export.webp" width="1000" height="882" loading="lazy" alt="The export window: 22 photos as JPEG in full size, for sharing or for the web."></dd></div><div><dt>Rotate and straighten</dt><dd>Many photos at once. The original stays as it is.</dd><a class="watch" href="watch/transform.mp4" data-title="Rotate and straighten" aria-label="Watch: Rotate and straighten"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg>Watch</a></div><div><dt>A photo from a video</dt><dd>Saves any frame as a JPEG in full resolution.</dd><a class="watch" href="watch/still.mp4" data-title="A photo from a video" aria-label="Watch: A photo from a video"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg>Watch</a></div><div><dt>Log footage in color</dt><dd>Preview your LUT. The clip itself doesn’t change.</dd><a class="watch" href="watch/lut.mp4" data-title="Log footage in color" aria-label="Watch: Log footage in color"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg>Watch</a></div><div><dt>Free up disk space</dt><dd>Shows the space unused RAWs take and moves them to the Trash.</dd><a class="watch" href="watch/storage.mp4" data-title="Free up disk space" aria-label="Watch: Free up disk space"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg>Watch</a></div><div><dt>Statistics</dt><dd>What you keep of each series, and focus by camera and lens.</dd></div></dl></div></details>
-    </div>
-  </section>
+<section class="chap"><div class="in split">
+  <header><h2>How many do you want?</h2><p class="say">Tight, generous or an exact number. Every photo comes with its reason, and nothing is kept until you confirm.</p><a class="watch" href="watch/suggest.mp4" data-title="Let MaiPhoto suggest a selection" aria-label="Watch: Let MaiPhoto suggest a selection"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg>Watch how it works</a></header>
+  <div class="big"><img src="img/suggest.webp" width="1713" height="1430" loading="lazy" alt="The window Suggest Selection with 21 of 51 photos, each with a reason."></div>
+</div></section>
 
-  <section class="get">
-    <h2>Free, and everything stays on your Mac</h2>
-    <p>No account, no cloud, and your originals stay unchanged. Every feature works without paying.</p>
-    <div class="actions on-mac"><a class="button" href="https://github.com/vannguyethung/maiphoto-app/releases/latest">Download for Mac</a><p class="note">Needs Apple silicon and macOS 14 or newer.</p></div>
-    <div class="actions on-phone"><a class="button send" href="mailto:?subject=MaiPhoto%20for%20my%20Mac&amp;body=Open%20this%20on%20your%20Mac%20to%20download%20MaiPhoto%3A%0A%0Ahttps%3A%2F%2Fgithub.com%2Fvannguyethung%2Fmaiphoto-app%2Freleases%2Flatest">Send to my Mac</a><p class="note">MaiPhoto runs on the Mac, not on your phone.</p></div>
-    <div class="folds">
-      <details class="fold" id="open"><summary><strong>How to open it the first time</strong><span>macOS blocks it once, five short steps</span></summary><div><p>MaiPhoto is not registered with Apple and has not been checked by Apple, so macOS blocks it at first. Only allow an app you downloaded from the <a href="https://github.com/vannguyethung/maiphoto-app">MaiPhoto page on GitHub</a>. <a href="https://support.apple.com/en-us/102445">What Apple says about this</a></p><ol class="steps">
+<section class="chap night"><div class="in">
+  <header class="mid"><h2>The best parts, already marked.</h2><p class="say">In longer clips, one key cuts them out. MaiPhoto also points out shaky, dark or silent parts. Then continue in DaVinci Resolve.</p></header>
+  <picture class="big" style="display:block"><source media="(max-width: 40rem)" srcset="img/video-s.webp" width="1100" height="749"><img src="img/video.webp" width="2000" height="906" loading="lazy" alt="A clip of friends on a roof terrace. Two parts of the timeline are selected."></picture>
+  <a class="watch" href="watch/best-moments.mp4" data-title="Cut out the best moments" aria-label="Watch: Cut out the best moments"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg>Watch how it works</a>
+</div></section>
+
+<section class="chap mist"><div class="in">
+  <header class="mid"><h2>Choose on the sofa.</h2><p class="say">Right to keep, left to reject, up for five stars. It runs in your iPhone’s browser on your own Wi-Fi with a password, no app needed.</p></header>
+  <div class="duo"><img src="img/phone-swipe.webp" width="700" height="1354" loading="lazy" alt="MaiPhoto on the phone: a photo is being swiped to the right, a green label says Keep."><img src="img/phone-group.webp" width="700" height="1354" loading="lazy" alt="MaiPhoto on the phone with a group photo and the hint: Suggested Keep, best of 5 similar ones, sharp."></div>
+</div></section>
+
+<section class="chap"><div class="in">
+  <header><h2>Your presets, on your own photos.</h2><p class="say">Pick a favorite, straighten, set the exposure. It all goes to Lightroom Classic with your stars and colors. The preview comes close but is not identical.</p></header>
+  <picture class="big" style="display:block"><source media="(max-width: 40rem)" srcset="img/presets-s.webp" width="1100" height="596"><img src="img/presets.webp" width="2000" height="903" loading="lazy" alt="A photo of a colorful street in MaiPhoto. The panel on the right shows it with six different presets, Cinema is selected."></picture>
+  <a class="watch" href="watch/lightroom.mp4" data-title="Adjust, then hand over to Lightroom" aria-label="Watch: Adjust, then hand over to Lightroom"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg>Watch the handover</a>
+</div></section>
+
+<section class="chap mist" id="try"><div class="in split">
+  <header><h2>Try it right here.</h2><p class="say mac-only">Click the photo, then <kbd>A</kbd> keeps, <kbd>S</kbd> rejects and <kbd>⌘Z</kbd> takes it back, just like in the app.</p><p class="say phone-only">Swipe right to keep, left to reject. The hints are real ones from MaiPhoto.</p></header>
+  <div class="cull" id="cull" tabindex="0" role="group" aria-label="Sort six photos. A keeps, S rejects.">
+    <div class="stage"><img src="cull/1.jpg" alt="A village on a hillside" draggable="false" id="photo">
+      <div class="done" hidden><strong></strong><p>In MaiPhoto, the ones you kept now go to Lightroom Classic or a folder of JPEGs.</p><button type="button" class="pill" id="again">Start over</button></div></div>
+    <p class="hint" aria-live="polite"><b>Keep?</b> No face, subject sharp</p>
+    <div class="keys"><button type="button" id="reject">Reject<small class="mac-only">S</small></button><button type="button" id="keep">Keep<small class="mac-only">A</small></button><button type="button" id="undo" disabled>Undo</button></div>
+    <div class="strip" aria-hidden="true"><img src="cull/1.jpg" alt="" loading="lazy"><img src="cull/2.jpg" alt="" loading="lazy"><img src="cull/3.jpg" alt="" loading="lazy"><img src="cull/4.jpg" alt="" loading="lazy"><img src="cull/5.jpg" alt="" loading="lazy"><img src="cull/6.jpg" alt="" loading="lazy"></div>
+  </div>
+</div></section>
+
+<section class="more" id="more">
+  <div class="in row"><h2>And the rest.</h2><div class="nudge"><button type="button" aria-label="Previous"><svg viewBox="0 0 20 20"><path d="M12.5 4l-6 6 6 6"/></svg></button><button type="button" aria-label="Next"><svg viewBox="0 0 20 20"><path d="M7.5 4l6 6-6 6"/></svg></button></div></div>
+  <div class="reel" tabindex="0" role="region" aria-label="More features">
+    <article class="card"><div class="pic fill"><img src="img/series.webp" width="1100" height="869" loading="lazy" alt="Similar photos of a running dog side by side, each with a focus rating."></div><h3>A whole series side by side</h3><p>Compare up to 12 photos, each with its focus rating.</p></article>
+    <article class="card"><div class="pic wide"><img src="img/people.webp" width="1146" height="344" loading="lazy" alt="Four people found in the photos, each with a name field and the number of photos."></div><h3>Everyone in your photos</h3><p>Groups faces by person, so you find every photo of someone.</p></article>
+    <article class="card"><div class="pic tap" aria-hidden="true"><span>A</span><span>S</span><span>5</span></div><h3>Everything on the keyboard</h3><p>Keep, reject, stars, colors. Every key can be changed.</p></article>
+    <article class="card"><div class="pic fit"><img src="img/export.webp" width="1000" height="882" loading="lazy" alt="The export window: 22 photos as JPEG in full size, for sharing or for the web."></div><h3>JPEGs for clients and the web</h3><p>Several sizes at once, with your logo and copyright.</p></article>
+  </div>
+  <div class="in groups"><section><h3>Before you choose</h3><ul><li><a class="item" href="watch/start.mp4" data-title="Import that checks itself"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11M8 10l4 4 4-4M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><span><strong>Import that checks itself</strong><span>Copies from the card, to a second drive if you like, and verifies every copy.</span></span><i><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg></i></a></li><li><a class="item" href="watch/camera-clocks.mp4" data-title="Two cameras in order"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg><span><strong>Two cameras in order</strong><span>Find the same moment on both and everything lines up.</span></span><i><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg></i></a></li><li><div class="item"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="14" height="14" rx="2.5"/><path d="M8 3h10a3 3 0 0 1 3 3v10"/></svg><span><strong>RAW and JPEG as one photo</strong><span>One decision counts for both, even in separate folders.</span></span></div></li><li><div class="item"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7.5 5v14M16.5 5v14M3 12h4.5M16.5 12H21"/></svg><span><strong>Film simulation and recipe</strong><span>Filter and group Fujifilm photos by look.</span></span></div></li></ul></section><section><h3>While you choose</h3><ul><li><div class="item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg><span><strong>Focus check</strong><span>Perfect, good, soft or missed, also as a filter.</span></span></div></li><li><a class="item" href="watch/gap-check.mp4" data-title="Chapters and gaps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h4M16 12h4M4 18h16"/></svg><span><strong>Chapters and gaps</strong><span>Shows which parts of the day have no keepers yet.</span></span><i><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg></i></a></li><li><a class="item" href="watch/transform.mp4" data-title="Rotate and straighten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.500-5.800M20 3v4.500h-4.500"/></svg><span><strong>Rotate and straighten</strong><span>Many photos at once. The original stays as it is.</span></span><i><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg></i></a></li><li><div class="item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-4.7-8-10.4A4.4 4.4 0 0 1 12 7.1a4.4 4.4 0 0 1 8 2.5C20 15.300 12 20 12 20Z"/></svg><span><strong>Your taste</strong><span>Learns from finished shoots, if you want it to.</span></span></div></li></ul></section><section><h3>When you’re done</h3><ul><li><a class="item" href="watch/still.mp4" data-title="A photo from a video"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.500" cy="10" r="1.500"/><path d="M4 17.500l5-4.500 3.500 3 3-3.500 5 5"/></svg><span><strong>A photo from a video</strong><span>Saves any frame as a JPEG in full resolution.</span></span><i><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg></i></a></li><li><a class="item" href="watch/lut.mp4" data-title="Log footage in color"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.500" r="4.800"/><circle cx="8.300" cy="15" r="4.800"/><circle cx="15.700" cy="15" r="4.800"/></svg><span><strong>Log footage in color</strong><span>Preview your LUT. The clip itself doesn’t change.</span></span><i><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg></i></a></li><li><a class="item" href="watch/storage.mp4" data-title="Free up disk space"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14l3-8.500A2 2 0 0 1 8 4h8a2 2 0 0 1 2 1.500L21 14"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M17 16.500h.01"/></svg><span><strong>Free up disk space</strong><span>Shows the space unused RAWs take and moves them to the Trash.</span></span><i><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg></i></a></li><li><div class="item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V4M19 20V9"/></svg><span><strong>Statistics</strong><span>What you keep of each series, and focus by camera and lens.</span></span></div></li></ul></section></div>
+</section>
+
+<section class="chap mist get" id="open"><div class="in">
+  <img class="icon" src="icon.png" alt="" width="180" height="180">
+  <h2>Get MaiPhoto.</h2>
+  <p class="say">Every feature works without paying.</p>
+  <a class="pill mac-only" href="https://github.com/vannguyethung/maiphoto-app/releases/latest">Download for Mac</a><a class="pill phone-only send" href="mailto:?subject=MaiPhoto%20for%20my%20Mac&amp;body=Open%20this%20on%20your%20Mac%20to%20download%20MaiPhoto%3A%0A%0Ahttps%3A%2F%2Fgithub.com%2Fvannguyethung%2Fmaiphoto-app%2Freleases%2Flatest">Send to my Mac</a>
+  <button type="button" class="pill copy-link phone-only" style="background:#e5e7e8;color:var(--ink)">Copy link</button>
+  <p class="fine mac-only">Needs Apple silicon and macOS 14 or newer.</p><p class="fine status" role="status"></p>
+  <div class="help"><details><summary>How to open it the first time</summary><div><p>MaiPhoto is not registered with Apple and has not been checked by Apple, so macOS blocks it at first. Only allow an app you downloaded from the <a href="https://github.com/vannguyethung/maiphoto-app">MaiPhoto page on GitHub</a>. <a href="https://support.apple.com/en-us/102445">What Apple says about this</a></p><ol>
       <li>Download <strong>MaiPhoto-…-mac.zip</strong>, double-click it and drag MaiPhoto into your Applications folder.</li>
       <li>Double-click MaiPhoto and close the warning with <strong>Done</strong>. Don’t move it to the Trash.</li>
       <li>Open <strong>System Settings</strong>, then <strong>Privacy &amp; Security</strong>, and scroll down to Security.</li>
       <li>Click <strong>Open Anyway</strong> and confirm, depending on your macOS with your password. The button is available for about an hour.</li>
       <li>Read the <a href="https://github.com/vannguyethung/maiphoto-app/blob/main/TERMS.md">terms of use</a> and agree to them. Without that, the app can’t be used.</li>
-    </ol></div></details>
-      <details class="fold"><summary><strong>What you need</strong><span>Mac with M1 or newer, macOS 14, 350 MB</span></summary><div><ul><li>Mac with Apple silicon (M1 or newer)</li><li>macOS 14 or newer</li><li>About 350 MB of space</li><li>Your own complete backup of your photos and videos</li></ul></div></details>
-      <details class="fold"><summary><strong>Questions or a bug?</strong><span>Write to me, I’d love your feedback</span></summary><div><p>Write to <a href="mailto:MaiPhoto.App@gmail.com?subject=MaiPhoto%20feedback">MaiPhoto.App@gmail.com</a> or open an <a href="https://github.com/vannguyethung/maiphoto-app/issues">issue on GitHub</a>. Issues are public, so don’t attach private photos.</p></div></details>
-    </div>
-  </section>
+    </ol></div></details><details><summary>What you need</summary><div><ul><li>Mac with Apple silicon (M1 or newer)</li><li>macOS 14 or newer</li><li>About 350 MB of space</li><li>Your own complete backup of your photos and videos</li></ul></div></details><details><summary>Questions or a bug?</summary><div><p>Write to <a href="mailto:MaiPhoto.App@gmail.com?subject=MaiPhoto%20feedback">MaiPhoto.App@gmail.com</a> or open an <a href="https://github.com/vannguyethung/maiphoto-app/issues">issue on GitHub</a>. Issues are public, so don’t attach private photos.</p></div></details></div>
+</div></section>
 
-  <section class="beer" id="beer">
-    <svg viewBox="0 0 120 150" aria-hidden="true"><path d="M88 58h12a14 14 0 0 1 14 14v24a14 14 0 0 1-14 14H86" fill="none" stroke="#e3f3f0" stroke-width="9"/><path d="M14 44h76l-5 92a8 8 0 0 1-8 8H27a8 8 0 0 1-8-8Z" fill="#ffb55e"/><path d="M34 66l3 60M52 66v60M70 66l-3 60" stroke="#e8963a" stroke-width="5" stroke-linecap="round"/><path d="M10 46a15 15 0 0 1 12-24 20 20 0 0 1 36-8 17 17 0 0 1 28 9 13 13 0 0 1 8 23c-6 5-13 1-17 3-5 3-3 17-10 17s-5-14-11-16-9 4-16 3-9-5-15-4-10 1-15-3Z" fill="#fffaf0"/></svg>
-    <div>
-      <h2>Did it save you an evening?</h2>
-      <p>I build MaiPhoto on my own and give it away for free. If it helps you, I’d be happy about a beer. A tip doesn’t unlock anything, it just makes my day.</p>
-      <a class="button" href="https://ko-fi.com/thienmai">Buy me a beer</a>
-      <p class="small">Opens Ko-fi. You choose the amount.</p>
-    </div>
-  </section>
+<section class="chap beer" id="beer"><div class="in"><svg viewBox="0 0 120 150" aria-hidden="true"><path d="M88 58h12a14 14 0 0 1 14 14v24a14 14 0 0 1-14 14H86" fill="none" stroke="#fffaf0" stroke-width="9"/><path d="M14 44h76l-5 92a8 8 0 0 1-8 8H27a8 8 0 0 1-8-8Z" fill="#f0a545"/><path d="M34 66l3 60M52 66v60M70 66l-3 60" stroke="#d1822a" stroke-width="5" stroke-linecap="round"/><path d="M10 46a15 15 0 0 1 12-24 20 20 0 0 1 36-8 17 17 0 0 1 28 9 13 13 0 0 1 8 23c-6 5-13 1-17 3-5 3-3 17-10 17s-5-14-11-16-9 4-16 3-9-5-15-4-10 1-15-3Z" fill="#fffaf0"/></svg><div>
+  <h2>Did it save you an evening?</h2>
+  <p class="say">I build MaiPhoto on my own and give it away for free. If it helps you, I’d be happy about a beer. A tip doesn’t unlock anything, it just makes my day.</p>
+  <a class="pill" href="https://ko-fi.com/thienmai">Buy me a beer</a><p class="fine">Opens Ko-fi. You choose the amount.</p>
+</div></div></section>
 </main>
 
 <dialog aria-labelledby="clip-title"><header><h2 id="clip-title"></h2><form method="dialog"><button>Close</button></form></header><video controls playsinline preload="none"></video></dialog>
-
 <footer>
-  <div class="wrap">
+  <div class="in">
     <nav aria-label="More about MaiPhoto">
       <a href="https://github.com/vannguyethung/maiphoto-app/blob/main/TUTORIALS.md">All video tutorials</a>
       <a href="https://github.com/vannguyethung/maiphoto-app/blob/main/FAQ.md">FAQ</a>
@@ -384,8 +342,73 @@ footer p + p { margin-top: .6rem; }
     <p>Lightroom is a trademark of Adobe, DaVinci Resolve of Blackmagic Design, Fujifilm of FUJIFILM, iPhone of Apple. MaiPhoto is not affiliated with these companies.</p>
   </div>
 </footer>
-
 <script>
+(function () {
+  // Einstieg: Das Programmfenster wächst beim Scrollen und zeigt drei Schritte in derselben Ansicht.
+  var calm = matchMedia('(prefers-reduced-motion: reduce), (hover: none), (pointer: coarse)'), $ = function (q) { return document.querySelector(q); }, race = $('.race'), theatre = $('.theatre'),
+    app = $('.app'), win = $('.app > div'), views = win.querySelectorAll('figure'), slot = $('.slot'), pitch = $('.pitch'), says = document.querySelectorAll('.why span'),
+    g = null, shown = 0, since = -1e4, timer = 0, now = 0, last = 0, busy = false, size = '';
+  function part(p, a, b) { var x = Math.min(1, Math.max(0, (p - a) / (b - a))); return x * x * (3 - 2 * x); }
+  function goal() { var r = race.getBoundingClientRect(); return Math.min(1, Math.max(0, -r.top / (r.height - theatre.offsetHeight))); }
+  function measure() {
+    var is = innerWidth + 'x' + theatre.offsetHeight + calm.matches;
+    if (is === size) return;
+    document.documentElement.classList.toggle('live', !calm.matches);
+    size = innerWidth + 'x' + theatre.offsetHeight + calm.matches;
+    [win, pitch].forEach(function (e) { e.removeAttribute('style'); }); views.forEach(function (e) { e.classList.remove('on'); });
+    g = null;
+    if (calm.matches) return;
+    var s = slot.getBoundingClientRect(), b = app.getBoundingClientRect();
+    g = { x: s.left - b.left, y: s.top - b.top, k: s.width / b.width };
+    now = goal(); show(want()); since = -1e4; draw(now);
+  }
+  function draw(p) {
+    var go = part(p, 0, .24), k = g.k + (1 - g.k) * go, out = part(p, .01, .13);
+    win.style.transform = 'translate3d(' + g.x * (1 - go) + 'px,' + g.y * (1 - go) + 'px,0) scale(' + k + ')';
+    pitch.style.opacity = 1 - out; pitch.style.visibility = out === 1 ? 'hidden' : '';
+    if (!timer) turn(); else label();
+  }
+  // Ansichten kommen immer einzeln: Auch ein schneller Wisch zeigt jede kurz, statt eine zu überspringen.
+  function want() { return now < .42 ? 0 : now < .73 ? 1 : 2; }
+  function label() { says.forEach(function (e, i) { e.classList.toggle('on', i === shown && now > .22); }); }
+  function show(n) { shown = n; since = performance.now(); views[1].classList.toggle('on', n >= 1); views[2].classList.toggle('on', n === 2); label(); }
+  function turn() {
+    timer = 0;
+    var to = want(), rest = since + 800 - performance.now();
+    if (to === shown) return label();
+    if (rest > 0) { timer = setTimeout(turn, rest); return label(); }
+    show(shown + (to > shown ? 1 : -1));
+    if (to !== shown) timer = setTimeout(turn, 800);
+  }
+  // Weich nachlaufen, damit einzelne Radschritte nicht als Ruck ankommen.
+  function run(t) {
+    var to = goal(), dt = Math.min(50, t - last || 16); last = t;
+    now += (to - now) * (1 - Math.exp(-dt / 110));
+    if (Math.abs(to - now) < .0004) now = to;
+    if (g) draw(now);
+    if (now === to || !g) busy = false; else requestAnimationFrame(run);
+  }
+  function wake() { if (!busy && g) { busy = true; last = 0; requestAnimationFrame(run); } }
+  addEventListener('scroll', wake, { passive: true }); addEventListener('resize', measure); addEventListener('load', measure); calm.addEventListener('change', measure);
+  measure();
+  // Große Bilder vorab entpacken, sonst stockt der erste Moment, in dem sie erscheinen.
+  win.querySelectorAll('img').forEach(function (i) { if (i.decode) i.decode().catch(function () {}); });
+
+  // Links auf #open klappen die Hilfe zum ersten Start auf.
+  var help = document.querySelector('.help details');
+  function unfold() { if (location.hash === '#open') help.open = true; }
+  addEventListener('hashchange', unfold); unfold();
+  document.querySelectorAll('a[href="#open"]').forEach(function (a) { a.addEventListener('click', function () { help.open = true; }); });
+
+  // Karten
+  var reel = document.querySelector('.reel'), nudge = document.querySelectorAll('.nudge button');
+  function step(d) { reel.scrollBy({ left: d * (reel.firstElementChild.offsetWidth + 20), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+  function ends() { nudge[0].disabled = reel.scrollLeft < 8; nudge[1].disabled = reel.scrollLeft > reel.scrollWidth - reel.clientWidth - 8; }
+  nudge[0].addEventListener('click', function () { step(-1); }); nudge[1].addEventListener('click', function () { step(1); });
+  reel.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); step(e.key === 'ArrowRight' ? 1 : -1); } });
+  reel.addEventListener('scroll', ends, { passive: true }); addEventListener('resize', ends); ends();
+})();
+
 (function () {
   // Eigene Adresse ohne Anhängsel von Instagram oder TikTok. Lokal geöffnet: die Download-Seite.
   var url = location.protocol === 'https:' ? location.origin + location.pathname
@@ -432,37 +455,6 @@ footer p + p { margin-top: .6rem; }
     dialog.addEventListener('close', function () { clip.pause(); clip.removeAttribute('src'); clip.load(); });
     dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
   }
-
-  // Funktionen umschalten. Ohne Skript stehen alle untereinander.
-  document.documentElement.classList.add('js');
-  var tabs = [].slice.call(document.querySelectorAll('.tabs button'));
-  document.querySelector('.tabs').hidden = false;
-  function pick(tab) {
-    tabs.forEach(function (t) {
-      var on = t === tab;
-      t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
-      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
-    });
-  }
-  tabs.forEach(function (t, i) {
-    var p = document.getElementById(t.getAttribute('aria-controls'));
-    p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', t.id);
-    t.addEventListener('click', function () { pick(t); });
-    t.addEventListener('keydown', function (e) {
-      var step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-      if (!step) return;
-      e.preventDefault();
-      var next = tabs[(i + step + tabs.length) % tabs.length];
-      pick(next); next.focus();
-    });
-  });
-  pick(tabs[0]);
-
-  // Links wie #open klappen ihren Abschnitt auf.
-  function unfold() { var d = location.hash === '#open' && document.getElementById('open'); if (d) { d.open = true; d.scrollIntoView(); } }
-  addEventListener('hashchange', unfold);
-  document.querySelectorAll('a[href="#open"]').forEach(function (a) { a.addEventListener('click', function () { document.getElementById('open').open = true; }); });
-  unfold();
 
   // Aussortieren zum Ausprobieren
   var photos = [["b", "Keep", "No face, subject sharp", "A village on a hillside"], ["check", "Check", "Much darker than the photos before and after", "A very dark photo of a valley"], ["check", "Check", "Eyes closed: person on the left", "Four colleagues, the man on the left has closed eyes"], ["b", "Keep", "Best of 5 similar ones, sharp, eyes open", "The same four colleagues, all looking at the camera"], ["b", "Keep", "Best of 10 similar ones, subject sharp", "A white dog running through a field"], ["b", "Keep", "Best of 3 similar ones, eyes open", "Portrait of a smiling woman"]];
@@ -520,6 +512,7 @@ footer p + p { margin-top: .6rem; }
   stage.addEventListener('pointercancel', function () { from = null; photo.style.transform = ''; });
   for (var i = 2; i <= photos.length; i++) new Image().src = 'cull/' + i + '.jpg';
 })();
+
 </script>
 </body>
 </html>
