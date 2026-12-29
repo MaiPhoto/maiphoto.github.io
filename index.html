@@ -125,9 +125,18 @@ h1 { font-size: clamp(3rem, 5.1vw, 5.6rem); }
 .split header { margin: 0; }
 .duo { display: flex; align-items: flex-start; justify-content: center; gap: clamp(.8rem, 4vw, 3.5rem); }
 .duo img { width: min(43vw, 18.5rem); border: .45rem solid #0b0d0e; border-radius: clamp(1.4rem, 4vw, 2.7rem); background: #0b0d0e; }
+.night .duo img { border-color: #34383a; }
+.join { display: grid; gap: .7rem; padding-left: 1.4rem; font-size: 1.08rem; line-height: 1.45; } .join li { padding-left: .3rem; } .join li::marker { color: var(--dim); font-weight: 600; }
+.split .duo img { width: min(43vw, 17rem); border-radius: clamp(1.4rem, 3vw, 1.9rem); }
+.how { display: grid; gap: 1.3rem; }
+@media (min-width: 60rem) { .split.hand { grid-template-rows: auto auto; row-gap: 1.8rem; } .hand header { align-self: end; } .hand .how { grid-area: 2 / 1; align-self: start; } .hand .duo { grid-area: 1 / 2 / 3 / 3; } }
 .duo img + img { margin-top: clamp(2rem, 7vw, 5.5rem); }
 .mid { text-align: center; justify-items: center; }
 @media (min-width: 60rem) { .split { grid-template-columns: 1fr 1.25fr; gap: 5rem; } .split h2 { font-size: clamp(2.5rem, 4.9vw, 4.25rem); } }
+.safe { align-items: start; }
+.safe dl { margin: 0; } .safe dl div { padding-block: 1.5rem; border-top: 1px solid var(--line); } .safe dl div:first-child { padding-top: 0; border: 0; } .safe dl div:last-child { padding-bottom: 0; }
+.safe dt { font-size: 1.3rem; font-weight: 640; letter-spacing: -.015em; line-height: 1.25; } .safe dd { margin: .5rem 0 0; max-width: 40rem; color: var(--soft); line-height: 1.5; text-wrap: pretty; }
+@media (min-width: 60rem) { .safe header { position: sticky; top: 7rem; } }
 
 /* Ausprobieren */
 .cull { border-radius: 1.5rem; }
@@ -231,7 +240,7 @@ dialog video { display: block; width: 100%; max-height: calc(92vh - 4.2rem); bac
 <body>
 <div class="bar"><div>
   <a class="brand" href="#top"><img src="icon.png" alt="" width="42" height="42">MaiPhoto</a>
-  <a class="link" href="#features">Features</a><a class="link" href="#try">Try it</a><a class="link" href="#open">First start</a>
+  <a class="link" href="#iphone">On the iPhone</a><a class="link" href="#files">Your files</a><a class="link" href="#features">Features</a><a class="link" href="#try">Try it</a><a class="link" href="#open">First start</a>
   <a class="tip" href="https://ko-fi.com/thienmai"><svg viewBox="0 0 120 150" aria-hidden="true"><path d="M88 58h12a14 14 0 0 1 14 14v24a14 14 0 0 1-14 14H86" fill="none" stroke="#fffaf0" stroke-width="9"/><path d="M14 44h76l-5 92a8 8 0 0 1-8 8H27a8 8 0 0 1-8-8Z" fill="#f0a545"/><path d="M34 66l3 60M52 66v60M70 66l-3 60" stroke="#d1822a" stroke-width="5" stroke-linecap="round"/><path d="M10 46a15 15 0 0 1 12-24 20 20 0 0 1 36-8 17 17 0 0 1 28 9 13 13 0 0 1 8 23c-6 5-13 1-17 3-5 3-3 17-10 17s-5-14-11-16-9 4-16 3-9-5-15-4-10 1-15-3Z" fill="#fffaf0"/></svg>Buy me a beer</a>
   <a class="get-it mac-only" href="https://github.com/vannguyethung/maiphoto-app/releases/latest">Download</a>
 </div></div>
@@ -241,14 +250,14 @@ dialog video { display: block; width: 100%; max-height: calc(92vh - 4.2rem); bac
     <div class="pitch in">
       <div>
         <h1>May the best frame win.</h1>
-        <p class="say">MaiPhoto is a free photo culling app for Mac. It finds the best shot of a series, spots closed eyes and hands your picks to Lightroom Classic or DaVinci Resolve.</p>
+        <p class="say">MaiPhoto is a free photo culling app for Mac. It finds the best shot of a series, spots closed eyes and hands your picks to Lightroom Classic or DaVinci Resolve. Choose on your Mac or swipe on your iPhone.</p>
         <div class="act">
           <a class="pill mac-only" href="https://github.com/vannguyethung/maiphoto-app/releases/latest">Download for Mac</a>
           <a class="pill phone-only send" href="mailto:?subject=MaiPhoto%20for%20my%20Mac&amp;body=Open%20this%20on%20your%20Mac%20to%20download%20MaiPhoto%3A%0A%0Ahttps%3A%2F%2Fgithub.com%2Fvannguyethung%2Fmaiphoto-app%2Freleases%2Flatest">Send to my Mac</a>
           <a class="watch" href="promo.mp4" data-title="MaiPhoto in 68 seconds" data-tall><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg>Watch the film</a>
         </div>
         <p class="fine mac-only">Free. Needs Apple silicon and macOS 14 or newer.</p>
-        <p class="fine phone-only">Free. Runs on the Mac, not on your phone.</p>
+        <p class="fine phone-only">Free. You install it on your Mac, then swipe on your iPhone.</p>
       </div>
       <div class="slot"></div>
     </div>
@@ -263,6 +272,24 @@ dialog video { display: block; width: 100%; max-height: calc(92vh - 4.2rem); bac
 
 <main>
 <section class="vow"><p class="in">Free. No account. No cloud.<br>And your originals stay unchanged.</p></section>
+
+<section class="chap night" id="iphone"><div class="in split hand">
+  <header><h2>Swipe through your shoot on your iPhone.</h2><p class="say">Right keeps, left rejects, up gives five stars. You see what MaiPhoto suggests for each photo, and your decisions arrive on your Mac.</p></header>
+  <div class="duo"><img src="img/phone-swipe.webp" width="700" height="1354" alt="MaiPhoto on the iPhone: a photo is being swiped to the right, a green label says Keep."><img src="img/phone-group.webp" width="700" height="1354" alt="MaiPhoto on the iPhone with a group photo and the hint: Suggested Keep, best of 5 similar ones, sharp."></div>
+  <div class="how"><ol class="join"><li>Click “iPhone” in MaiPhoto on your Mac and share the shoot.</li><li>Scan the code with your iPhone camera.</li><li>Enter the password shown on your Mac.</li></ol>
+    <p class="fine">Nothing to install on the iPhone, it runs in the browser. Photos and clips come straight from your Mac over your own Wi-Fi, not through a cloud. Keep the shoot open on your Mac.</p></div>
+</div></section>
+
+<section class="chap" id="files"><div class="in split safe">
+  <header><h2>Safe with your clients’ photos.</h2><p class="say">What happens to your files, and where everything is saved.</p></header>
+  <dl>
+    <div><dt>Your originals are never edited</dt><dd>MaiPhoto doesn’t write to your photos or clips. It only moves them when you delete a shot or confirm “Free Up Disk Space”, and then to the Trash.</dd></div>
+    <div><dt>Edits go into XMP files</dt><dd>While you cull, everything is saved in MaiPhoto’s own file on your Mac. When you hand new RAWs to Lightroom Classic, your stars, colors, keywords and edits go into XMP files next to them. JPEG and DNG files don’t get one. If there already is an XMP file, MaiPhoto makes a backup and keeps the edits in it.</dd></div>
+    <div><dt>A crash doesn’t cost you your picks</dt><dd>Every decision is saved right away. Picks made on the iPhone stay there until your Mac has them.</dd></div>
+    <div><dt>Face recognition stays on your Mac</dt><dd>It runs there from start to finish. No photo and no face is sent to a server. On its own, MaiPhoto only goes online to look for updates, and you can turn that off.</dd></div>
+    <div><dt>You choose which iPhone gets in</dt><dd>It needs the QR code and a password that expires after ten minutes. “Disconnect iPhone” locks it out again. The connection isn’t encrypted, so use your own Wi-Fi, not the one in a café.</dd></div>
+  </dl>
+</div></section>
 
 <section class="chap mist" id="features"><div class="in">
   <header><h2>Someone always blinks.</h2><p class="say">Every column is a photo, every row a person. Red means closed eyes, orange maybe closed. MaiPhoto suggests the photo where everyone looks.</p></header>
@@ -279,11 +306,6 @@ dialog video { display: block; width: 100%; max-height: calc(92vh - 4.2rem); bac
   <header class="mid"><h2>The best parts, already marked.</h2><p class="say">In longer clips, one key cuts them out. MaiPhoto also points out shaky, dark or silent parts. Then continue in DaVinci Resolve.</p></header>
   <picture class="big" style="display:block"><img src="img/video.webp" width="2000" height="921" loading="lazy" alt="A clip of friends on a roof terrace. Two parts of the timeline are selected."></picture>
   <a class="watch" href="watch/best-moments.mp4" data-title="Cut out the best moments" aria-label="Watch: Cut out the best moments"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg>Watch how it works</a>
-</div></section>
-
-<section class="chap mist"><div class="in">
-  <header class="mid"><h2>Choose on the sofa.</h2><p class="say">Right to keep, left to reject, up for five stars. It runs in your iPhone’s browser on your own Wi-Fi with a password, no app needed.</p></header>
-  <div class="duo"><img src="img/phone-swipe.webp" width="700" height="1354" loading="lazy" alt="MaiPhoto on the phone: a photo is being swiped to the right, a green label says Keep."><img src="img/phone-group.webp" width="700" height="1354" loading="lazy" alt="MaiPhoto on the phone with a group photo and the hint: Suggested Keep, best of 5 similar ones, sharp."></div>
 </div></section>
 
 <section class="chap"><div class="in">
