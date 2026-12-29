@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lọc clip video trên Mac trước khi dựng | MaiPhoto</title>
+<meta name="description" content="Xem qua các clip, để ứng dụng đánh dấu đoạn hay nhất, cắt lấy và dựng tiếp trong DaVinci Resolve. Ứng dụng miễn phí cho ảnh và video trên Mac.">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="../icon.png">
+<link rel="canonical" href="https://maiphoto.github.io/vi/video-culling-mac.html">
+<link rel="alternate" hreflang="en" href="https://maiphoto.github.io/video-culling-mac.html">
+<link rel="alternate" hreflang="de" href="https://maiphoto.github.io/de/video-culling-mac.html">
+<link rel="alternate" hreflang="es" href="https://maiphoto.github.io/es/video-culling-mac.html">
+<link rel="alternate" hreflang="fr" href="https://maiphoto.github.io/fr/video-culling-mac.html">
+<link rel="alternate" hreflang="it" href="https://maiphoto.github.io/it/video-culling-mac.html">
+<link rel="alternate" hreflang="vi" href="https://maiphoto.github.io/vi/video-culling-mac.html">
+<link rel="alternate" hreflang="x-default" href="https://maiphoto.github.io/video-culling-mac.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Lọc clip video trên Mac trước khi dựng">
+<meta property="og:description" content="Xem qua các clip, để ứng dụng đánh dấu đoạn hay nhất, cắt lấy và dựng tiếp trong DaVinci Resolve. Ứng dụng miễn phí cho ảnh và video trên Mac.">
+<meta property="og:url" content="https://maiphoto.github.io/vi/video-culling-mac.html">
+<meta property="og:image" content="https://maiphoto.github.io/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://maiphoto.github.io/vi/video-culling-mac.html", "url": "https://maiphoto.github.io/vi/video-culling-mac.html", "name": "Lọc clip video trên Mac trước khi dựng", "description": "Xem qua các clip, để ứng dụng đánh dấu đoạn hay nhất, cắt lấy và dựng tiếp trong DaVinci Resolve. Ứng dụng miễn phí cho ảnh và video trên Mac.", "inLanguage": "vi", "dateModified": "2026-12-29", "about": {"@type": "SoftwareApplication", "name": "MaiPhoto", "applicationCategory": "MultimediaApplication", "operatingSystem": "macOS 14 or later, Apple silicon", "url": "https://maiphoto.github.io/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}}, {"@type": "VideoObject", "name": "Cắt lấy những khoảnh khắc đẹp nhất", "description": "Hai khoảnh khắc được cắt từ một clip dài rồi xuất ra. Clip có tiếng, lời đọc bằng tiếng Anh.", "thumbnailUrl": "https://maiphoto.github.io/img/clip-best-moments.webp", "uploadDate": "2026-12-29T00:00:00+01:00", "duration": "PT24S", "contentUrl": "https://maiphoto.github.io/watch/best-moments.mp4"}]}</script>
+<style>
+:root { color-scheme: light; --ink: #18191a; --soft: #5d6265; --mist: #f4f5f5; --line: #dee1e2; --teal: #17656c; --amber: #f7bd70; }
+* { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #fff; color: var(--ink); font: 400 1.0625rem/1.6 -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: var(--teal); text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; border-radius: 6px; }
+.bar { display: flex; align-items: center; gap: .5rem; width: min(61rem, 100% - 2.5rem); margin-inline: auto; padding-block: .9rem; }
+.bar a { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none; }
+.bar .home { margin-right: auto; gap: .6rem; color: var(--ink); font-size: 1.1rem; font-weight: 660; }
+.home img { width: 2rem; height: 2rem; } @media (max-width: 30rem) { .bar .home { font-size: 0; } }
+.tip, .pill { padding: 0 1.15rem; border-radius: 99rem; font-weight: 600; white-space: nowrap; }
+.tip { background: var(--amber); color: #2a1c08; font-size: .95rem; }
+main { padding-block: clamp(2rem, 6vw, 4.5rem); }
+main > * { width: min(42rem, 100% - 2.5rem); margin-inline: auto; }
+h1, h2 { letter-spacing: -.03em; line-height: 1.08; text-wrap: balance; margin-block: 0; }
+h1 { font-size: clamp(2.3rem, 6vw, 3.6rem); font-weight: 680; }
+h2 { margin-top: 3.2rem; font-size: 1.75rem; font-weight: 660; }
+p, ul, ol { margin-block: 1rem 0; }
+ul, ol { padding-left: 1.3rem; } li { margin-top: .5rem; }
+.lead { font-size: 1.3rem; line-height: 1.45; color: var(--soft); }
+.get { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.2rem; margin-top: 1.6rem; }
+.pill { display: inline-flex; align-items: center; min-height: 3.1rem; padding-inline: 1.6rem; background: var(--ink); color: #fff; text-decoration: none; }
+.fine { margin: 0; font-size: .95rem; color: var(--soft); }
+figure { width: min(61rem, 100% - 2.5rem); margin-block: 2.6rem 0; }
+figure img, figure video { display: block; width: 100%; height: auto; border-radius: 1rem; background: #101112; }
+figcaption { margin-top: .7rem; font-size: .95rem; color: var(--soft); }
+.more { margin-top: 3.5rem; padding-top: .5rem; border-top: 1px solid var(--line); }
+.more h2 { margin-top: 1.6rem; font-size: 1.3rem; } .more ul { list-style: none; padding: 0; } .more a { display: inline-flex; align-items: center; min-height: 2.75rem; } .more li { margin: 0; }
+.jump { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 2rem; padding: 0; list-style: none; } .jump li { margin: 0; } .jump a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.1rem; border-radius: 99rem; background: var(--mist); color: var(--ink); font-size: .98rem; text-decoration: none; } .jump a:hover { background: var(--line); }
+.topic { margin-top: 3rem; scroll-margin-top: 1rem; } .topic h2 { margin: 0 0 .6rem; } details { border-top: 1px solid var(--line); } .topic details:last-child { border-bottom: 1px solid var(--line); }
+summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.6rem; padding-block: .7rem; font-size: 1.1rem; font-weight: 600; line-height: 1.35; cursor: pointer; list-style: none; } summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; flex: none; width: .55rem; height: .55rem; margin: -.3rem .3rem 0 0; border: solid var(--soft); border-width: 0 2px 2px 0; transform: rotate(45deg); } [open] > summary::after { transform: rotate(225deg); margin-top: .3rem; }
+details > div { padding-bottom: 1.4rem; color: var(--soft); } details > div > :first-child { margin-top: 0; }
+.lang { position: relative; border: 0 !important; }
+.lang summary { display: inline-flex; align-items: center; justify-content: center; gap: .35rem; min-height: 2.75rem; padding: 0 .7rem; border-radius: 99rem; font-size: .92rem; font-weight: 500; color: var(--soft); cursor: pointer; list-style: none; }
+.lang summary::-webkit-details-marker { display: none; } .lang summary::after { content: none; }
+.lang summary:hover, .lang[open] summary { color: var(--ink); }
+.lang svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.6; }
+@media (max-width: 22rem) { h1, h2, h3, footer .cols a { overflow-wrap: anywhere; -webkit-hyphens: auto; hyphens: auto; } .lang summary span { display: none; } .lang summary { padding: 0 .4rem; } }
+.lang ul { position: absolute; z-index: 9; right: 0; top: calc(100% + .5rem); width: 12rem; margin: 0; padding: .4rem; list-style: none; border-radius: 1rem; background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, .08), 0 1rem 2.4rem rgba(0, 0, 0, .16); }
+.lang li { margin: 0; padding: 0; } .lang li a { display: flex; align-items: center; min-height: 2.75rem; padding: 0 .9rem; border-radius: .7rem; color: var(--ink); font-size: 1rem; font-weight: 400; text-decoration: none; }
+.lang li a:hover { background: var(--mist); } .lang [aria-current] { font-weight: 640; }
+@media (max-width: 40rem) { .lang { position: static; } .bar > div, header.bar { position: relative; } .lang ul { right: .4rem; width: 13rem; } footer .cols a { padding-block: .45rem; } }
+footer { padding: 0; background: var(--mist); color: var(--soft); font-size: .95rem; }
+footer .foot { width: auto; max-width: 75rem; margin-inline: auto; padding: clamp(3rem, 7vw, 5rem) clamp(1.25rem, 5vw, 4rem) 3rem; }
+footer .cols { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2.4rem 1.5rem; }
+footer .cols h2 { margin: 0 0 .5rem; font-size: 1rem; font-weight: 640; letter-spacing: -.01em; line-height: 1.3; color: var(--ink); }
+footer .cols ul { margin: 0; padding: 0; list-style: none; } footer .cols li { margin: 0; padding: 0; }
+footer .cols a { display: inline-flex; align-items: center; min-height: 2.75rem; margin: 0; padding-block: .2rem; line-height: 1.3; color: var(--soft); text-decoration: none; }
+footer .cols a:hover { color: var(--ink); text-decoration: underline; } footer .cols [aria-current] { color: var(--ink); font-weight: 600; }
+footer .small { margin-top: 2.8rem; padding-top: 1.6rem; border-top: 1px solid var(--line); font-size: .85rem; line-height: 1.55; }
+footer .small p { max-width: none; margin: 0; } footer .small p + p { margin-top: .5rem; } footer .small a { display: inline; min-height: 0; margin: 0; color: inherit; }
+@media (min-width: 56rem) { footer .cols { grid-template-columns: 1fr 1.7fr 1fr 1fr; } footer .cols a { min-height: 2.1rem; } }
+</style>
+</head>
+<body>
+<header class="bar"><a class="home" href="index.html"><img src="../icon.png" alt="" width="42" height="42">MaiPhoto</a><details class="lang"><summary aria-label="Ngôn ngữ"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.6"/><path d="M2.600 10h14.800M10 2.400c2.300 2.100 3.300 4.700 3.300 7.600s-1 5.500-3.300 7.600c-2.300-2.100-3.300-4.700-3.300-7.600s1-5.500 3.300-7.600z"/></svg><span>VI</span></summary><ul><li><a href="../video-culling-mac.html" lang="en" hreflang="en">English</a></li><li><a href="../de/video-culling-mac.html" lang="de" hreflang="de">Deutsch</a></li><li><a href="../es/video-culling-mac.html" lang="es" hreflang="es">Español</a></li><li><a href="../fr/video-culling-mac.html" lang="fr" hreflang="fr">Français</a></li><li><a href="../it/video-culling-mac.html" lang="it" hreflang="it">Italiano</a></li><li><a href="../vi/video-culling-mac.html" lang="vi" hreflang="vi" aria-current=true>Tiếng Việt</a></li></ul></details><a class="tip" href="https://ko-fi.com/thienmai">Mời tôi một ly bia</a></header>
+<main>
+<h1>Lọc clip video trên Mac trước khi dựng</h1>
+<p class="lead">Phần lớn những gì quay trong ngày không bao giờ vào bản dựng. Xem qua clip trước, bạn sẽ có những đoạn ngắn dùng được thay vì một media pool đầy ắp.</p>
+<div class="get"><a class="pill" href="https://github.com/vannguyethung/maiphoto-app/releases/latest">Tải cho Mac</a><p class="fine">Miễn phí. Cần máy Mac chip Apple và macOS 14 trở lên.</p></div>
+<h2>Tìm đoạn hay nhanh hơn</h2><p>MaiPhoto là ứng dụng miễn phí để lọc ảnh và video trên Mac. Với clip dài, ứng dụng đánh dấu những khoảnh khắc đẹp nhất bằng nét đứt. Bấm một phím để cắt lấy, rồi kéo hai đầu cho vừa ý. Ứng dụng cũng chỉ ra đoạn bị rung, mờ, tối hoặc không có tiếng, khuôn mặt, tiếng nói và tiếng cười.</p>
+<figure><video controls playsinline preload="none" width="1920" height="1080" poster="../img/clip-best-moments.webp" aria-label="Cắt lấy những khoảnh khắc đẹp nhất"><source src="../watch/best-moments.mp4" type="video/mp4"></video><figcaption>Hai khoảnh khắc được cắt từ một clip dài rồi xuất ra. Clip có tiếng, lời đọc bằng tiếng Anh.</figcaption></figure>
+<h2>Từ clip sang DaVinci Resolve</h2><ol><li>Mở thư mục chứa clip và chuyển sang “Video”.</li><li>Mở lớn một clip và bấm “Gợi ý”, hoặc tự đánh dấu một đoạn bằng phím đầu và phím cuối, mặc định là I và O.</li><li>Giữ clip để các đoạn cắt của nó được xuất ra.</li><li>Bấm “Xuất” và chọn cả video, chỉ các đoạn cắt hoặc timeline cho DaVinci Resolve.</li></ol>
+<h2>Cũng hữu ích trước khi dựng</h2><ul><li><strong>Độ dài mong muốn:</strong> đặt độ dài cho phim, MaiPhoto sẽ cho biết còn thiếu bao nhiêu giây.</li><li><strong>Xem video Log đúng màu:</strong> thêm LUT cho máy quay của bạn. Chỉ hình hiển thị thay đổi, clip thì không.</li><li><strong>Khung hình:</strong> lưu bất kỳ khung hình nào thành JPEG ở độ phân giải đầy đủ của clip.</li></ul>
+<h2>Những gì ứng dụng không làm</h2><p>MaiPhoto không phải phần mềm dựng phim. Clip quá ngắn và clip hay gần như từ đầu đến cuối sẽ không có gợi ý. Ứng dụng mở được MOV và MP4. Bản gốc của bạn vẫn nguyên vẹn.</p>
+<nav class="more" aria-label="Thêm về MaiPhoto"><h2>Thêm về MaiPhoto</h2><ul><li><a href="index.html">MaiPhoto còn làm được gì</a></li><li><a href="index.html#open">Cách mở ứng dụng lần đầu</a></li><li><a href="closed-eyes-group-photos.html">Tìm mắt nhắm trong ảnh nhóm</a></li><li><a href="photo-culling-lightroom.html">Lọc ảnh trước khi vào Lightroom Classic</a></li><li><a href="fujifilm-film-simulation-recipes.html">Sắp xếp ảnh Fujifilm theo công thức</a></li></ul></nav>
+</main>
+<footer><div class="foot"><div class="cols">
+<nav aria-label="MaiPhoto"><h2>MaiPhoto</h2><ul><li><a href="index.html#features">Tính năng</a></li><li><a href="faq.html">Hỏi đáp</a></li><li><a href="https://github.com/vannguyethung/maiphoto-app/blob/main/TUTORIALS.md">Video hướng dẫn</a></li><li><a href="https://github.com/vannguyethung/maiphoto-app">GitHub</a></li></ul></nav>
+<nav aria-label="Hướng dẫn"><h2>Hướng dẫn</h2><ul><li><a href="photo-culling-lightroom.html">Lọc ảnh trước khi vào Lightroom Classic</a></li><li><a href="closed-eyes-group-photos.html">Tìm mắt nhắm trong ảnh nhóm</a></li><li><a href="fujifilm-film-simulation-recipes.html">Sắp xếp ảnh Fujifilm theo công thức</a></li><li><a href="video-culling-mac.html">Lọc clip trước khi dựng</a></li></ul></nav>
+<nav aria-label="Pháp lý"><h2>Pháp lý</h2><ul><li><a href="../legal.html#legal-notice">Thông tin pháp lý</a></li><li><a href="../legal.html#privacy">Quyền riêng tư</a></li><li><a href="https://github.com/vannguyethung/maiphoto-app/blob/main/TERMS.vi.md">Điều khoản sử dụng</a></li><li><a href="https://github.com/vannguyethung/maiphoto-app/blob/main/LICENSES.md">Giấy phép</a></li></ul></nav>
+<nav aria-label="Ngôn ngữ"><h2>Ngôn ngữ</h2><ul><li><a href="../video-culling-mac.html" lang="en" hreflang="en">English</a></li><li><a href="../de/video-culling-mac.html" lang="de" hreflang="de">Deutsch</a></li><li><a href="../es/video-culling-mac.html" lang="es" hreflang="es">Español</a></li><li><a href="../fr/video-culling-mac.html" lang="fr" hreflang="fr">Français</a></li><li><a href="../it/video-culling-mac.html" lang="it" hreflang="it">Italiano</a></li><li><a href="../vi/video-culling-mac.html" lang="vi" hreflang="vi" aria-current=true>Tiếng Việt</a></li></ul></nav>
+</div><div class="small"><p>Không dùng cookie. Lượt truy cập chỉ được đếm tổng, <a href="../legal.html#statistics">xem thêm</a>. Ảnh trong các hình chụp màn hình là ảnh stock từ <a href="https://www.pexels.com/">Pexels</a>. Những người trong ảnh không liên quan gì đến MaiPhoto.</p><p>Lightroom là nhãn hiệu của Adobe, DaVinci Resolve của Blackmagic Design, Fujifilm của FUJIFILM, iPhone của Apple. MaiPhoto không liên kết với các công ty này.</p></div></div></footer>
+<script>
+(function () {
+  var lang = document.querySelector('.lang');
+  document.addEventListener('click', function (e) { if (!lang.contains(e.target)) lang.open = false; });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && lang.open) { lang.open = false; lang.querySelector('summary').focus(); } });
+})();
+// Zählt Besuche und Klicks bei GoatCounter. Liest nur das Kürzel hinter ?ref= aus der Adresse, speichert nichts im Browser und zählt nur auf der echten Seite.
+(function () {
+  var site = 'maiphoto';
+  if (location.hostname !== 'maiphoto.github.io' || !window.fetch) return;
+  function count(path, title, more) {
+    fetch('https://' + site + '.goatcounter.com/count?p=' + encodeURIComponent(path) + '&t=' + encodeURIComponent(title) + (more || '') + '&rnd=' + Math.random().toString(36).slice(2, 7),
+      { mode: 'no-cors', credentials: 'omit', cache: 'no-store', keepalive: true }).catch(function () {});
+  }
+  var from = /[?&]ref=([a-z0-9-]{1,30})(?:&|$)/i.exec(location.search);
+  count('/vi/video-culling-mac.html', "Cull video clips on Mac before you edit", from ? '&r=' + from[1].toLowerCase() : '');
+  function click(e) {
+    if (e.type === 'auxclick' && e.button !== 1) return;
+    var a = e.target.closest && e.target.closest('a[href]'), h = a && a.getAttribute('href'), clip = h && /^(?:\.\.\/)?(?:watch\/)?([a-z-]+)\.mp4$/.exec(h);
+    if (!h) return;
+    if (/\/releases\/latest$/.test(h)) count('download', 'Download', '&e=true');
+    else if (h.indexOf('https://ko-fi.com/') === 0) count('beer', 'Buy me a beer', '&e=true');
+    else if (clip) count('clip-' + clip[1], 'Clip: ' + clip[1], '&e=true');
+  }
+  document.addEventListener('click', click, true); document.addEventListener('auxclick', click, true);
+})();
+</script>
+</body>
+</html>
