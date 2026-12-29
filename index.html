@@ -125,6 +125,13 @@ h1 { font-size: clamp(3rem, 5.1vw, 5.6rem); }
 .big { border-radius: clamp(.9rem, 2vw, 1.75rem); overflow: hidden; background: #1c1c1c; }
 .big img { width: 100%; }
 .big + .watch { margin-top: 1rem; }
+.tour { padding-top: 0; }
+.film { display: block; position: relative; border-radius: clamp(.9rem, 2vw, 1.75rem); overflow: hidden; background: #0b0e10; }
+.film img { display: block; width: 100%; height: auto; }
+.film span { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: .7rem; min-height: 3.5rem; padding-inline: 1.7rem; border-radius: 99rem; background: #fff; color: var(--ink); font-size: 1.12rem; font-weight: 620; white-space: nowrap; box-shadow: 0 .6rem 2rem rgba(0, 0, 0, .35); }
+.film svg { width: .95rem; height: 1.1rem; fill: currentColor; }
+.film:hover span { background: #eceeee; }
+@media (max-width: 40rem) { .film span { min-height: 3rem; padding-inline: 1.3rem; font-size: 1rem; } }
 .night .big { box-shadow: 0 0 0 1px #2d3032; }
 .split { display: grid; gap: 2.5rem; align-items: center; }
 .split header { margin: 0; }
@@ -295,6 +302,11 @@ dialog video { display: block; width: 100%; max-height: calc(92vh - 4.2rem); bac
 
 <main>
 <section class="vow"><p class="in">Free. No account. No cloud.<br>And your originals stay unchanged.</p></section>
+
+<section class="chap tour" id="tutorial"><div class="in">
+  <header class="mid"><h2>One wedding, start to finish.</h2><p class="say">From the memory card to Lightroom Classic in two and a half minutes: get suggestions, adjust a photo, swipe on the iPhone and clear out the rest.</p></header>
+  <a class="film" href="watch/wedding.mp4" data-title="A whole wedding, from card to Lightroom" aria-label="Watch: A whole wedding, from card to Lightroom"><img src="img/clip-wedding.webp" srcset="img/clip-wedding-s.webp 960w, img/clip-wedding.webp 1920w" sizes="(min-width: 75rem) 72rem, 92vw" width="1920" height="1080" loading="lazy" alt="The tutorial: a photo is being swiped up on the iPhone, next to it the wedding shoot in MaiPhoto on the Mac."><span><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg>Watch the tutorial</span></a>
+</div></section>
 
 <section class="chap night" id="iphone"><div class="in split hand">
   <header><h2>Swipe through your shoot on your iPhone.</h2><p class="say">Right keeps, left rejects, up gives five stars. You see what MaiPhoto suggests for each photo, and your decisions arrive on your Mac.</p></header>
