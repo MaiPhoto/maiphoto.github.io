@@ -519,6 +519,26 @@ dialog video { display: block; width: 100%; max-height: calc(92vh - 4.2rem); bac
   for (var i = 2; i <= photos.length; i++) new Image().src = 'cull/' + i + '.jpg';
 })();
 
+// Zählt Besuche und Klicks bei GoatCounter. Liest nur das Kürzel hinter ?ref= aus der Adresse, speichert nichts im Browser und zählt nur auf der echten Seite.
+(function () {
+  var site = 'maiphoto';
+  if (location.hostname !== 'maiphoto.github.io' || !window.fetch) return;
+  function count(path, title, more) {
+    fetch('https://' + site + '.goatcounter.com/count?p=' + encodeURIComponent(path) + '&t=' + encodeURIComponent(title) + (more || '') + '&rnd=' + Math.random().toString(36).slice(2, 7),
+      { mode: 'no-cors', credentials: 'omit', cache: 'no-store', keepalive: true }).catch(function () {});
+  }
+  var from = /[?&]ref=([a-z0-9-]{1,30})(?:&|$)/i.exec(location.search);
+  count('/', 'MaiPhoto', from ? '&r=' + from[1].toLowerCase() : '');
+  function click(e) {
+    if (e.type === 'auxclick' && e.button !== 1) return;
+    var a = e.target.closest && e.target.closest('a[href]'), h = a && a.getAttribute('href'), clip = h && /^(?:watch\/)?([a-z-]+)\.mp4$/.exec(h);
+    if (!h) return;
+    if (/\/releases\/latest$/.test(h)) count('download', 'Download', '&e=true');
+    else if (h.indexOf('https://ko-fi.com/') === 0) count('beer', 'Buy me a beer', '&e=true');
+    else if (clip) count('clip-' + clip[1], 'Clip: ' + clip[1], '&e=true');
+  }
+  document.addEventListener('click', click, true); document.addEventListener('auxclick', click, true);
+})();
 </script>
 </body>
 </html>
