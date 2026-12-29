@@ -74,7 +74,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .pitch { display: grid; gap: 1.5rem 3rem; align-items: center; }
 h1 { font-size: clamp(3rem, 5.1vw, 5.6rem); }
 .pitch .say { max-width: 30rem; margin-top: 1.4rem; }
-.act { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1.4rem; margin-top: 1.4rem; }
+.act { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; margin-top: 1.4rem; }
+.act .watch { min-height: 3.1rem; padding: .5rem 1.5rem; border-radius: 99rem; background: #e5e7e8; color: var(--ink); font-weight: 600; } .act .watch:hover { background: #d8dbdc; text-decoration: none; }
 .fine { font-size: .92rem; color: var(--soft); }
 .act ~ .fine { margin-top: .7rem; }
 .night .fine { color: var(--dim); }
@@ -87,6 +88,7 @@ h1 { font-size: clamp(3rem, 5.1vw, 5.6rem); }
 .app figure { flex: none; width: min(93%, 60rem); scroll-snap-align: start; }
 .app figure img { box-shadow: 0 1.4rem 2.4rem -1rem rgba(0, 0, 0, .35); }
 .app figcaption { margin-top: 1.3rem; font-weight: 600; letter-spacing: -.01em; }
+.app .pal { display: none; }
 .why { display: none; }
 .live .race { height: 520vh; }
 .live .theatre { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 40rem; padding: 0; }
@@ -97,7 +99,8 @@ h1 { font-size: clamp(3rem, 5.1vw, 5.6rem); }
 .live .app figure { position: absolute; inset: 0; width: 100%; }
 .live .app figure img { height: 100%; box-shadow: none; }
 .live .app figcaption { display: none; }
-.live .app figure + figure { opacity: .001; transition: opacity .28s; }
+@media (min-width: 56rem) { .live .app .pal { display: block; position: absolute; right: -1.6%; bottom: -11%; width: 21%; height: auto; border: .7rem solid #0b0d0e; border-radius: 12% / 6.4%; background: #0b0d0e; box-shadow: 0 1.6rem 3.4rem -.6rem rgba(0, 0, 0, .6); } }
+.live .app figure + figure { opacity: .001; } .ready .app figure + figure { transition: opacity .28s; }
 .live .app .on { opacity: 1 !important; }
 .live .app figure + figure, .live .pitch { will-change: opacity; }
 .live .why { display: grid; position: absolute; left: 0; right: 0; bottom: 1.6rem; padding-inline: var(--edge); text-align: center; font-size: clamp(1.15rem, 2vw, 1.6rem); font-weight: 600; letter-spacing: -.018em; }
@@ -114,18 +117,14 @@ h1 { font-size: clamp(3rem, 5.1vw, 5.6rem); }
 @media (max-width: 22rem) { .race .fine { display: none !important; } }
 @media (max-width: 40rem) { .live .pitch { row-gap: 1.2rem; } .pitch .say { font-size: 1.08rem; margin-top: .9rem; } .act { margin-top: .9rem; } .act ~ .fine { margin-top: .3rem; } }
 
-/* Aussage */
-.vow { padding-block: clamp(6rem, 14vw, 11rem); }
-.vow p { font-size: clamp(2rem, 5vw, 4rem); font-weight: 650; line-height: 1.1; letter-spacing: -.032em; text-wrap: balance; }
-
 /* Kapitel */
 .chap { padding-block: clamp(4.5rem, 10vw, 8.5rem); }
 .chap header { display: grid; gap: 1.1rem; margin-bottom: clamp(2.2rem, 5vw, 4rem); }
 .mist { background: var(--mist); }
 .big { border-radius: clamp(.9rem, 2vw, 1.75rem); overflow: hidden; background: #1c1c1c; }
 .big img { width: 100%; }
-.big + .watch { margin-top: 1rem; }
-.tour { padding-top: 0; }
+.big + .watch { margin-top: 1rem; } .mid ~ .watch { display: flex; width: fit-content; margin-inline: auto; }
+.tour { padding-top: clamp(1.5rem, 4vw, 3rem); scroll-margin-top: 4rem; }
 .film { display: block; position: relative; border-radius: clamp(.9rem, 2vw, 1.75rem); overflow: hidden; background: #0b0e10; }
 .film img { display: block; width: 100%; height: auto; }
 .film span { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: .7rem; min-height: 3.5rem; padding-inline: 1.7rem; border-radius: 99rem; background: #fff; color: var(--ink); font-size: 1.12rem; font-weight: 620; white-space: nowrap; box-shadow: 0 .6rem 2rem rgba(0, 0, 0, .35); }
@@ -145,10 +144,13 @@ h1 { font-size: clamp(3rem, 5.1vw, 5.6rem); }
 .duo img + img { margin-top: clamp(2rem, 7vw, 5.5rem); }
 .mid { text-align: center; justify-items: center; }
 @media (min-width: 60rem) { .split { grid-template-columns: 1fr 1.25fr; gap: 5rem; } .split h2 { font-size: clamp(2.5rem, 4.9vw, 4.25rem); } }
-.safe { align-items: start; }
-.safe dl { margin: 0; } .safe dl div { padding-block: 1.5rem; border-top: 1px solid var(--line); } .safe dl div:first-child { padding-top: 0; border: 0; } .safe dl div:last-child { padding-bottom: 0; }
-.safe dt { font-size: 1.3rem; font-weight: 640; letter-spacing: -.015em; line-height: 1.25; } .safe dd { margin: .5rem 0 0; max-width: 40rem; color: var(--soft); line-height: 1.5; text-wrap: pretty; }
-@media (min-width: 60rem) { .safe header { position: sticky; top: 7rem; } }
+.now { margin-top: .8rem; display: grid; gap: .35rem; color: var(--soft); max-width: 30rem; } .now h3 { color: var(--ink); }
+.rest .vow { font-size: clamp(1.9rem, 4.2vw, 3.4rem); font-weight: 650; line-height: 1.1; letter-spacing: -.032em; text-wrap: balance; margin-bottom: clamp(2.2rem, 5vw, 4rem); }
+.rest summary { min-height: 5rem; font-size: clamp(1.3rem, 2.4vw, 1.7rem); font-weight: 640; letter-spacing: -.02em; }
+.rest details { scroll-margin-top: 5.5rem; } .rest details > div { padding-block: .6rem 2.6rem; color: inherit; }
+.safe dl { margin: 0; padding-bottom: 2rem; } .safe dl div { padding-block: 1.3rem; }
+.safe dt { font-size: 1.15rem; font-weight: 640; letter-spacing: -.01em; line-height: 1.3; } .safe dd { margin: .35rem 0 0; max-width: 44rem; color: var(--soft); text-wrap: pretty; }
+@media (min-width: 60rem) { .safe dl { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem 4rem; } }
 
 /* Ausprobieren */
 .cull { border-radius: 1.5rem; }
@@ -174,31 +176,8 @@ h1 { font-size: clamp(3rem, 5.1vw, 5.6rem); }
 .strip .keep { opacity: 1; box-shadow: inset 0 0 0 1px, 0 .25rem 0 #2c9a5d; } .strip .reject { opacity: .25; }
 kbd { font: inherit; font-weight: 640; color: var(--ink); }
 
-/* Karten zum Wischen */
-.more { padding-block: clamp(4.5rem, 10vw, 8.5rem); }
-.row { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 2.5rem; }
-.nudge { display: flex; gap: .6rem; }
-.nudge button { width: 3rem; height: 3rem; border: 0; border-radius: 50%; background: var(--mist); display: grid; place-items: center; }
-.nudge button:disabled { opacity: .35; cursor: default; }
-.nudge svg { width: 1.1rem; fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-.reel { --side: max(var(--edge), (100% - 75rem) / 2 + var(--edge)); display: flex; gap: 1.25rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--side); padding-inline: var(--side); scrollbar-width: none; }
-.reel::-webkit-scrollbar { display: none; }
-.card { flex: none; width: min(82vw, 29rem); scroll-snap-align: start; }
-.card .pic { height: min(70vw, 24rem); display: grid; place-items: center; overflow: hidden; border-radius: 1.5rem; background: #1d1d1d; }
-.card h3 { margin-top: 1.2rem; }
-.card p { color: var(--soft); max-width: 26rem; }
-.pic.fill { background: #000; } .pic.fill img { width: 100%; height: 100%; object-fit: contain; }
-.pic.wide { background: #1d1d1d; } .pic.wide img { width: 100%; }
-.pic.sizes { background: #1d1d1d; font-size: clamp(.68rem, 2.6vw, .85rem); }
-.sizes div { position: relative; width: 84%; aspect-ratio: 4 / 3; }
-.sizes span { position: absolute; right: 0; bottom: 0; box-sizing: border-box; aspect-ratio: 4 / 3; border-radius: .6rem; background: url(img/sizes.webp) center / cover; color: #fff; text-shadow: 0 1px 4px rgb(0 0 0 / .55); }
-.sizes span:nth-child(1) { width: 100%; } .sizes span:nth-child(2) { width: 68%; } .sizes span:nth-child(3) { width: 39%; }
-.sizes span + span { border: 3px solid #fff; background-origin: border-box; }
-.sizes b { position: absolute; left: .7em; top: .55em; font-weight: 600; }
-.sizes i { position: absolute; left: .8em; bottom: .6em; font-style: normal; font-size: .85em; font-weight: 600; }
-.pic.tap { background: #1e1e1e; grid-auto-flow: column; gap: 1rem; align-content: center; justify-content: center; }
-.tap span { display: grid; place-items: center; width: clamp(4rem, 17vw, 5.8rem); aspect-ratio: 1; border-radius: 1.1rem; background: #fff; box-shadow: 0 .4rem 0 #0a0a0b; font-size: 2.1rem; font-weight: 600; }
-.groups { display: grid; gap: 2.6rem 1.25rem; margin-top: clamp(3.5rem, 7vw, 6rem); }
+/* Zum Aufklappen */
+.groups { display: grid; gap: 2.6rem 1.25rem; }
 .groups h3 { margin-bottom: .9rem; }
 .groups ul { padding: 0 1.1rem; list-style: none; border-radius: 1.25rem; background: var(--mist); }
 .item { display: grid; grid-template-columns: 1.6rem 1fr auto; gap: 0 .95rem; align-items: center; min-height: 5.6rem; padding-block: .95rem; color: inherit; text-decoration: none; }
@@ -269,7 +248,7 @@ dialog video { display: block; width: 100%; max-height: calc(92vh - 4.2rem); bac
 <body>
 <div class="bar"><div>
   <a class="brand" href="#top"><img src="icon.png" alt="" width="42" height="42">MaiPhoto</a>
-  <a class="link" href="#iphone">On the iPhone</a><a class="link" href="#files">Your files</a><a class="link" href="#features">Features</a><a class="link" href="#try">Try it</a><a class="link" href="#faq">FAQ</a>
+  <a class="link" href="#iphone">On the iPhone</a><a class="link" href="#speed">Speed</a><a class="link" href="#edits">First edits</a><a class="link" href="#features">All features</a><a class="link" href="#faq">FAQ</a>
   <details class="lang"><summary aria-label="Language"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.6"/><path d="M2.600 10h14.800M10 2.400c2.300 2.100 3.300 4.700 3.300 7.600s-1 5.500-3.300 7.600c-2.300-2.100-3.300-4.700-3.300-7.600s1-5.500 3.300-7.600z"/></svg><span>EN</span></summary><ul><li><a href="index.html" lang="en" hreflang="en" aria-current=true>English</a></li><li><a href="de/index.html" lang="de" hreflang="de">Deutsch</a></li><li><a href="es/index.html" lang="es" hreflang="es">Español</a></li><li><a href="fr/index.html" lang="fr" hreflang="fr">Français</a></li><li><a href="it/index.html" lang="it" hreflang="it">Italiano</a></li><li><a href="vi/index.html" lang="vi" hreflang="vi">Tiếng Việt</a></li></ul></details>
   <a class="tip" href="https://ko-fi.com/thienmai"><svg viewBox="0 0 120 150" aria-hidden="true"><path d="M88 58h12a14 14 0 0 1 14 14v24a14 14 0 0 1-14 14H86" fill="none" stroke="#fffaf0" stroke-width="9"/><path d="M14 44h76l-5 92a8 8 0 0 1-8 8H27a8 8 0 0 1-8-8Z" fill="#f0a545"/><path d="M34 66l3 60M52 66v60M70 66l-3 60" stroke="#d1822a" stroke-width="5" stroke-linecap="round"/><path d="M10 46a15 15 0 0 1 12-24 20 20 0 0 1 36-8 17 17 0 0 1 28 9 13 13 0 0 1 8 23c-6 5-13 1-17 3-5 3-3 17-10 17s-5-14-11-16-9 4-16 3-9-5-15-4-10 1-15-3Z" fill="#fffaf0"/></svg>Buy me a beer</a>
   <a class="get-it mac-only" href="https://github.com/vannguyethung/maiphoto-app/releases/latest">Download</a>
@@ -280,11 +259,11 @@ dialog video { display: block; width: 100%; max-height: calc(92vh - 4.2rem); bac
     <div class="pitch in">
       <div>
         <h1>May the best frame win.</h1>
-        <p class="say">MaiPhoto is a free photo culling app for Mac. It finds the best shot of a series, spots closed eyes and hands your picks to Lightroom Classic or DaVinci Resolve. Choose on your Mac or swipe on your iPhone.</p>
+        <p class="say">MaiPhoto is a free photo culling app for Mac. Flip through thousands of photos without waiting, let the app suggest the best ones and swipe through the rest on your iPhone.</p>
         <div class="act">
           <a class="pill mac-only" href="https://github.com/vannguyethung/maiphoto-app/releases/latest">Download for Mac</a>
           <a class="pill phone-only send" href="mailto:?subject=MaiPhoto%20for%20my%20Mac&amp;body=Open%20this%20on%20your%20Mac%20to%20download%20MaiPhoto%3A%0A%0Ahttps%3A%2F%2Fgithub.com%2Fvannguyethung%2Fmaiphoto-app%2Freleases%2Flatest">Send to my Mac</a>
-          <a class="watch" href="promo.mp4" data-title="MaiPhoto in 68 seconds" data-tall><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg>Watch the film</a>
+          <a class="watch" href="watch/wedding.mp4" data-title="A whole wedding, from card to Lightroom"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg>Watch the tutorial</a>
         </div>
         <p class="fine mac-only">Free. Needs Apple silicon and macOS 14 or newer.</p>
         <p class="fine phone-only">Free. You install it on your Mac, then swipe on your iPhone.</p>
@@ -295,14 +274,13 @@ dialog video { display: block; width: 100%; max-height: calc(92vh - 4.2rem); bac
       <figure><img src="img/view-grid.webp" width="2200" height="1337" alt="MaiPhoto on the Mac: a whole shoot as a grid. Many photos carry a suggestion, some are already kept or rejected. The panel on the right gives the reason."><figcaption>Your whole shoot, with suggestions.</figcaption></figure>
       <figure><img src="img/view-faces.webp" width="2200" height="1337" alt="The faces of five similar photos side by side, closed eyes framed in red."><figcaption>Closed eyes stand out in red.</figcaption></figure>
       <figure><img src="img/view-single.webp" width="2200" height="1337" alt="The suggested photo in full size: best of five similar ones, sharp, eyes open."><figcaption>The best of five. You decide.</figcaption></figure>
+      <img class="pal" src="img/phone-swipe.webp" width="700" height="1354" alt="MaiPhoto on the iPhone: a photo is being swiped to the right, a green label says Keep.">
     </div></div>
     <p class="why" aria-hidden="true"><span>Your whole shoot, with suggestions.</span><span>Closed eyes stand out in red.</span><span>The best of five. You decide.</span></p>
   </div>
 </header>
 
 <main>
-<section class="vow"><p class="in">Free. No account. No cloud.<br>And your originals stay unchanged.</p></section>
-
 <section class="chap tour" id="tutorial"><div class="in">
   <header class="mid"><h2>One wedding, start to finish.</h2><p class="say">From the memory card to Lightroom Classic in two and a half minutes: get suggestions, adjust a photo, swipe on the iPhone and clear out the rest.</p></header>
   <a class="film" href="watch/wedding.mp4" data-title="A whole wedding, from card to Lightroom" aria-label="Watch: A whole wedding, from card to Lightroom"><img src="img/clip-wedding.webp" srcset="img/clip-wedding-s.webp 960w, img/clip-wedding.webp 1920w" sizes="(min-width: 75rem) 72rem, 92vw" width="1920" height="1080" loading="lazy" alt="The tutorial: a photo is being swiped up on the iPhone, next to it the wedding shoot in MaiPhoto on the Mac."><span><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg>Watch the tutorial</span></a>
@@ -312,45 +290,11 @@ dialog video { display: block; width: 100%; max-height: calc(92vh - 4.2rem); bac
   <header><h2>Swipe through your shoot on your iPhone.</h2><p class="say">Right keeps, left rejects, up gives five stars. You see what MaiPhoto suggests for each photo, and your decisions arrive on your Mac.</p></header>
   <div class="duo"><img src="img/phone-swipe.webp" width="700" height="1354" alt="MaiPhoto on the iPhone: a photo is being swiped to the right, a green label says Keep."><img src="img/phone-group.webp" width="700" height="1354" alt="MaiPhoto on the iPhone with a group photo and the hint: Suggested Keep, best of 5 similar ones, sharp."></div>
   <div class="how"><ol class="join"><li>Click “iPhone” in MaiPhoto on your Mac and share the shoot.</li><li>Scan the code with your iPhone camera.</li><li>Enter the password shown on your Mac.</li></ol>
-    <p class="fine">Nothing to install on the iPhone, it runs in the browser. Photos and clips come straight from your Mac over your own Wi-Fi, not through a cloud. Keep the shoot open on your Mac.</p></div>
+    <p class="fine">Nothing to install on the iPhone. The photos come straight from your Mac over your own Wi-Fi, not through a cloud.</p></div>
 </div></section>
 
-<section class="chap" id="files"><div class="in split safe">
-  <header><h2>Safe with your clients’ photos.</h2><p class="say">What happens to your files, and where everything is saved.</p></header>
-  <dl>
-    <div><dt>Your originals are never edited</dt><dd>MaiPhoto doesn’t write to your photos or clips. It only moves them when you delete a shot or confirm “Free Up Disk Space”, and then to the Trash.</dd></div>
-    <div><dt>Edits go into XMP files</dt><dd>While you cull, everything is saved in MaiPhoto’s own file on your Mac. When you hand new RAWs to Lightroom Classic, your stars, colors, keywords and edits go into XMP files next to them. JPEG and DNG files don’t get one. If there already is an XMP file, MaiPhoto makes a backup and keeps the edits in it.</dd></div>
-    <div><dt>A crash doesn’t cost you your picks</dt><dd>Every decision is saved right away. Picks made on the iPhone stay there until your Mac has them.</dd></div>
-    <div><dt>Face recognition stays on your Mac</dt><dd>It runs there from start to finish. No photo and no face is sent to a server. On its own, MaiPhoto only goes online to look for updates, and you can turn that off.</dd></div>
-    <div><dt>You choose which iPhone gets in</dt><dd>It needs the QR code and a password that expires after ten minutes. “Disconnect iPhone” locks it out again. The connection isn’t encrypted, so use your own Wi-Fi, not the one in a café.</dd></div>
-  </dl>
-</div></section>
-
-<section class="chap mist" id="features"><div class="in">
-  <header><h2>Someone always blinks.</h2><p class="say">Every column is a photo, every row a person. Red means closed eyes, orange maybe closed. MaiPhoto suggests the photo where everyone looks.</p></header>
-  <picture class="big" style="display:block"><source media="(max-width: 40rem)" srcset="img/faces-s.webp" width="939" height="1198"><img src="img/faces.webp" width="1533" height="1198" loading="lazy" alt="Five similar photos in columns with the four faces below. In four photos one person has closed eyes, framed in red or orange. The second photo is suggested: eyes open, 4 of 4."></picture>
-  <a class="watch" href="watch/faces.mp4" data-title="Find the group photo where nobody blinks" aria-label="Watch: Find the group photo where nobody blinks"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg>Watch how it works</a>
-</div></section>
-
-<section class="chap"><div class="in split">
-  <header><h2>How many do you want?</h2><p class="say">Tight, generous or an exact number. Every photo comes with its reason, and nothing is kept until you confirm.</p><a class="watch" href="watch/suggest.mp4" data-title="Let MaiPhoto suggest a selection" aria-label="Watch: Let MaiPhoto suggest a selection"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg>Watch how it works</a></header>
-  <div class="big"><img src="img/suggest.webp" width="1713" height="1430" loading="lazy" alt="The window Suggest Selection with 21 of 51 photos, each with a reason."></div>
-</div></section>
-
-<section class="chap night"><div class="in">
-  <header class="mid"><h2>The best parts, already marked.</h2><p class="say">In longer clips, one key cuts them out. MaiPhoto also points out shaky, dark or silent parts. Then continue in DaVinci Resolve.</p></header>
-  <picture class="big" style="display:block"><img src="img/video.webp" width="2000" height="921" loading="lazy" alt="A clip of friends on a roof terrace. Two parts of the timeline are selected."></picture>
-  <a class="watch" href="watch/best-moments.mp4" data-title="Cut out the best moments" aria-label="Watch: Cut out the best moments"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg>Watch how it works</a>
-</div></section>
-
-<section class="chap"><div class="in">
-  <header><h2>Your presets, on your own photos.</h2><p class="say">Pick a favorite, straighten, set the exposure. It all goes to Lightroom Classic with your stars and colors. The preview comes close but is not identical.</p></header>
-  <picture class="big" style="display:block"><img src="img/presets.webp" width="2000" height="904" loading="lazy" alt="A photo of a colorful street in MaiPhoto. The panel on the right shows it with six different presets, Cinema is selected."></picture>
-  <a class="watch" href="watch/lightroom.mp4" data-title="Adjust, then hand over to Lightroom" aria-label="Watch: Adjust, then hand over to Lightroom"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg>Watch the handover</a>
-</div></section>
-
-<section class="chap mist" id="try"><div class="in split">
-  <header><h2>Try it right here.</h2><p class="say mac-only">Click the photo, then <kbd>A</kbd> keeps, <kbd>S</kbd> rejects and <kbd>⌘Z</kbd> takes it back, just like in the app.</p><p class="say phone-only">Swipe right to keep, left to reject. The hints are real ones from MaiPhoto.</p></header>
+<section class="chap" id="speed"><div class="in split">
+  <header><h2>The next photo is already there.</h2><p class="say">In a shoot of more than 2,000 photos, the next one was typically on screen after 0.04 seconds. One key decides, and you’re on to the next.</p><p class="fine">Measured on a Mac with M2 Pro, with RAW and JPEG from a Fujifilm X100VI.</p><div class="now" id="try"><h3>Try it right here.</h3><p class="mac-only">Click the photo, then <kbd>A</kbd> keeps, <kbd>S</kbd> rejects and <kbd>⌘Z</kbd> takes it back, just like in the app.</p><p class="phone-only">Swipe right to keep, left to reject. The hints are real ones from MaiPhoto.</p></div></header>
   <div class="cull" id="cull" tabindex="0" role="group" aria-label="Sort six photos. A keeps, S rejects.">
     <div class="stage"><img src="cull/1.jpg" alt="A village on a hillside" draggable="false" id="photo">
       <div class="done" hidden><strong></strong><p>In MaiPhoto, the ones you kept now go to Lightroom Classic or a folder of JPEGs.</p><button type="button" class="pill" id="again">Start over</button></div></div>
@@ -360,16 +304,24 @@ dialog video { display: block; width: 100%; max-height: calc(92vh - 4.2rem); bac
   </div>
 </div></section>
 
-<section class="more" id="more">
-  <div class="in row"><h2>And the rest.</h2><div class="nudge"><button type="button" aria-label="Previous"><svg viewBox="0 0 20 20"><path d="M12.5 4l-6 6 6 6"/></svg></button><button type="button" aria-label="Next"><svg viewBox="0 0 20 20"><path d="M7.5 4l6 6-6 6"/></svg></button></div></div>
-  <div class="reel" tabindex="0" role="region" aria-label="More features">
-    <article class="card"><div class="pic fill"><img src="img/series.webp" width="1200" height="984" loading="lazy" alt="Similar photos of a running dog side by side, each with a focus rating."></div><h3>A whole series side by side</h3><p>Compare up to 12 photos, each with its focus rating.</p></article>
-    <article class="card"><div class="pic wide"><img src="img/people.webp" width="1186" height="373" loading="lazy" alt="Four people found in the photos, each with a name field and the number of photos."></div><h3>Everyone in your photos</h3><p>Groups faces by person, so you find every photo of someone.</p></article>
-    <article class="card"><div class="pic tap" aria-hidden="true"><span>A</span><span>S</span><span>5</span></div><h3>Everything on the keyboard</h3><p>Keep, reject, stars, colors. Every key can be changed.</p></article>
-    <article class="card"><div class="pic sizes" role="img" aria-label="One photo saved three times: full size, smaller for sharing and smallest for the web, each with a logo in the corner."><div><span><b>Full Size</b><i>Your logo</i></span><span><b>For Sharing</b><i>Your logo</i></span><span><b>For the Web</b><i>Your logo</i></span></div></div><h3>JPEGs for clients and the web</h3><p>Several sizes at once, with your logo and copyright.</p></article>
-  </div>
-  <div class="in groups"><section><h3>Before you choose</h3><ul><li><a class="item" href="watch/start.mp4" data-title="Import that checks itself"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11M8 10l4 4 4-4M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><span><strong>Import that checks itself</strong><span>Copies from the card, to a second drive if you like, and verifies every copy.</span></span><i><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg></i></a></li><li><a class="item" href="watch/camera-clocks.mp4" data-title="Two cameras in order"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg><span><strong>Two cameras in order</strong><span>Find the same moment on both and everything lines up.</span></span><i><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg></i></a></li><li><div class="item"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="14" height="14" rx="2.5"/><path d="M8 3h10a3 3 0 0 1 3 3v10"/></svg><span><strong>RAW and JPEG as one photo</strong><span>One decision counts for both, even in separate folders.</span></span></div></li><li><div class="item"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7.5 5v14M16.5 5v14M3 12h4.5M16.5 12H21"/></svg><span><strong>Film simulation and recipe</strong><span>Filter and group Fujifilm photos by look.</span></span></div></li></ul></section><section><h3>While you choose</h3><ul><li><div class="item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg><span><strong>Focus check</strong><span>Perfect, good, soft or missed, also as a filter.</span></span></div></li><li><a class="item" href="watch/gap-check.mp4" data-title="Chapters and gaps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h4M16 12h4M4 18h16"/></svg><span><strong>Chapters and gaps</strong><span>Shows which parts of the day have no keepers yet.</span></span><i><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg></i></a></li><li><a class="item" href="watch/transform.mp4" data-title="Rotate and straighten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.500-5.800M20 3v4.500h-4.500"/></svg><span><strong>Rotate and straighten</strong><span>Many photos at once. The original stays as it is.</span></span><i><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg></i></a></li><li><div class="item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-4.7-8-10.4A4.4 4.4 0 0 1 12 7.1a4.4 4.4 0 0 1 8 2.5C20 15.300 12 20 12 20Z"/></svg><span><strong>Your taste</strong><span>Learns from finished shoots, if you want it to.</span></span></div></li></ul></section><section><h3>When you’re done</h3><ul><li><a class="item" href="watch/still.mp4" data-title="A photo from a video"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.500" cy="10" r="1.500"/><path d="M4 17.500l5-4.500 3.500 3 3-3.500 5 5"/></svg><span><strong>A photo from a video</strong><span>Saves any frame as a JPEG in full resolution.</span></span><i><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg></i></a></li><li><a class="item" href="watch/lut.mp4" data-title="Log footage in color"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.500" r="4.800"/><circle cx="8.300" cy="15" r="4.800"/><circle cx="15.700" cy="15" r="4.800"/></svg><span><strong>Log footage in color</strong><span>Preview your LUT. The clip itself doesn’t change.</span></span><i><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg></i></a></li><li><a class="item" href="watch/storage.mp4" data-title="Free up disk space"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14l3-8.500A2 2 0 0 1 8 4h8a2 2 0 0 1 2 1.500L21 14"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M17 16.500h.01"/></svg><span><strong>Free up disk space</strong><span>Shows the space unused RAWs take and moves them to the Trash.</span></span><i><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg></i></a></li><li><div class="item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V4M19 20V9"/></svg><span><strong>Statistics</strong><span>What you keep of each series, and focus by camera and lens.</span></span></div></li></ul></section></div>
-</section>
+
+<section class="chap mist" id="edits"><div class="in">
+  <header class="mid"><h2>First edits while you cull.</h2><p class="say">MaiPhoto sees when a photo is crooked and suggests the angle. Straighten it with one click, brighten your RAWs or try your own Lightroom presets. Lightroom Classic picks up right there.</p></header>
+  <picture class="big" style="display:block"><source media="(max-width: 40rem)" srcset="img/edit-s.webp" width="1484" height="990"><img src="img/edit.webp" width="2052" height="990" loading="lazy" alt="Friends with drinks at a wedding in MaiPhoto. A note in the photo offers to straighten it by 2.2 degrees, next to it are the sliders with the exposure slightly raised."></picture>
+  <a class="watch" href="watch/lightroom.mp4" data-title="Adjust, then hand over to Lightroom" aria-label="Watch: Adjust, then hand over to Lightroom"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg>Watch the handover</a>
+</div></section>
+
+<section class="chap rest"><div class="in">
+  <p class="vow">Free. No account. No cloud.<br>And your originals stay unchanged.</p>
+  <details id="features"><summary>All features</summary><div class="groups"><section><h3>Before you choose</h3><ul><li><a class="item" href="watch/start.mp4" data-title="Import that checks itself"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11M8 10l4 4 4-4M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><span><strong>Import that checks itself</strong><span>Copies from the card, to a second drive if you like, and verifies every copy.</span></span><i><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg></i></a></li><li><a class="item" href="watch/camera-clocks.mp4" data-title="Two cameras in order"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg><span><strong>Two cameras in order</strong><span>Find the same moment on both and everything lines up.</span></span><i><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg></i></a></li><li><div class="item"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="14" height="14" rx="2.5"/><path d="M8 3h10a3 3 0 0 1 3 3v10"/></svg><span><strong>RAW and JPEG as one photo</strong><span>One decision counts for both, even in separate folders.</span></span></div></li><li><div class="item"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7.5 5v14M16.5 5v14M3 12h4.5M16.5 12H21"/></svg><span><strong>Film simulation and recipe</strong><span>Filter and group Fujifilm photos by look.</span></span></div></li><li><div class="item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg><span><strong>Focus check</strong><span>Perfect, good, soft or missed, also as a filter.</span></span></div></li><li><div class="item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-4.7-8-10.4A4.4 4.4 0 0 1 12 7.1a4.4 4.4 0 0 1 8 2.5C20 15.300 12 20 12 20Z"/></svg><span><strong>Your taste</strong><span>Learns from finished shoots, if you want it to.</span></span></div></li></ul></section><section><h3>While you choose</h3><ul><li><a class="item" href="watch/faces.mp4" data-title="Closed eyes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/></svg><span><strong>Closed eyes</strong><span>Shows who blinked, and in which photo everyone looks.</span></span><i><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg></i></a></li><li><a class="item" href="watch/suggest.mp4" data-title="A suggested selection"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 12.300l2.800 2.800L16.200 9.500"/></svg><span><strong>A suggested selection</strong><span>Tight, generous or an exact number, each photo with its reason.</span></span><i><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg></i></a></li><li><div class="item"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.500" y="6" width="5.500" height="12" rx="1.300"/><rect x="9.300" y="6" width="5.500" height="12" rx="1.300"/><rect x="16" y="6" width="5.500" height="12" rx="1.300"/></svg><span><strong>A whole series side by side</strong><span>Compare up to 12 photos, each with its focus rating.</span></span></div></li><li><div class="item"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.500" r="3.500"/><path d="M2.500 20c0-3.600 2.900-6 6.500-6s6.500 2.400 6.500 6M16 5.300a3.500 3.500 0 0 1 0 6.400M18 14.500c2.100.8 3.500 2.700 3.500 5.500"/></svg><span><strong>Everyone in your photos</strong><span>Groups faces by person, so you find every photo of someone.</span></span></div></li><li><a class="item" href="watch/gap-check.mp4" data-title="Chapters and gaps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h4M16 12h4M4 18h16"/></svg><span><strong>Chapters and gaps</strong><span>Shows which parts of the day have no keepers yet.</span></span><i><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg></i></a></li><li><a class="item" href="watch/transform.mp4" data-title="Rotate and straighten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.500-5.800M20 3v4.500h-4.500"/></svg><span><strong>Rotate and straighten</strong><span>Many photos at once. The original stays as it is.</span></span><i><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg></i></a></li></ul></section><section><h3>When you’re done</h3><ul><li><a class="item" href="watch/best-moments.mp4" data-title="The best parts of a video"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7.5 5v14M16.5 5v14M3 12h4.5M16.5 12H21"/></svg><span><strong>The best parts of a video</strong><span>Marked for you. One key cuts them out for DaVinci Resolve.</span></span><i><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg></i></a></li><li><a class="item" href="watch/still.mp4" data-title="A photo from a video"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.500" cy="10" r="1.500"/><path d="M4 17.500l5-4.500 3.500 3 3-3.500 5 5"/></svg><span><strong>A photo from a video</strong><span>Saves any frame as a JPEG in full resolution.</span></span><i><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg></i></a></li><li><a class="item" href="watch/lut.mp4" data-title="Log footage in color"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.500" r="4.800"/><circle cx="8.300" cy="15" r="4.800"/><circle cx="15.700" cy="15" r="4.800"/></svg><span><strong>Log footage in color</strong><span>Preview your LUT. The clip itself doesn’t change.</span></span><i><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg></i></a></li><li><div class="item"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.500"/><circle cx="8.500" cy="9.500" r="1.700"/><path d="M4 17.500l5-4.500 3.500 3 3.500-3.500 4.500 4.500"/></svg><span><strong>JPEGs for clients and the web</strong><span>Several sizes at once, with your logo and copyright.</span></span></div></li><li><a class="item" href="watch/storage.mp4" data-title="Free up disk space"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14l3-8.500A2 2 0 0 1 8 4h8a2 2 0 0 1 2 1.500L21 14"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M17 16.500h.01"/></svg><span><strong>Free up disk space</strong><span>Shows the space unused RAWs take and moves them to the Trash.</span></span><i><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v21L19 12z"/></svg></i></a></li><li><div class="item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V4M19 20V9"/></svg><span><strong>Statistics</strong><span>What you keep of each series, and focus by camera and lens.</span></span></div></li></ul></section></div></details>
+  <details id="files" class="safe"><summary>What happens to your files</summary><dl>
+    <div><dt>Your originals are never edited</dt><dd>MaiPhoto doesn’t write to your photos or clips. It only moves them when you delete a shot or confirm “Free Up Disk Space”, and then to the Trash.</dd></div>
+    <div><dt>Edits go into XMP files</dt><dd>While you cull, everything is saved in MaiPhoto’s own file on your Mac. When you hand new RAWs to Lightroom Classic, your stars, colors, keywords and edits go into XMP files next to them. JPEG and DNG files don’t get one. If there already is an XMP file, MaiPhoto makes a backup and keeps the edits in it.</dd></div>
+    <div><dt>A crash doesn’t cost you your picks</dt><dd>Every decision is saved right away. Picks made on the iPhone stay there until your Mac has them.</dd></div>
+    <div><dt>Face recognition stays on your Mac</dt><dd>It runs there from start to finish. No photo and no face is sent to a server. On its own, MaiPhoto only goes online to look for updates, and you can turn that off.</dd></div>
+    <div><dt>You choose which iPhone gets in</dt><dd>It needs the QR code and a password that expires after ten minutes. “Disconnect iPhone” locks it out again. The connection isn’t encrypted, so use your own Wi-Fi, not the one in a café.</dd></div>
+  </dl></details>
+</div></section>
 
 <section class="chap mist get" id="open"><div class="in">
   <img class="icon" src="icon.png" alt="" width="180" height="180">
@@ -407,7 +359,7 @@ dialog video { display: block; width: 100%; max-height: calc(92vh - 4.2rem); bac
 (function () {
   // Einstieg: Das Programmfenster wächst beim Scrollen und zeigt drei Schritte in derselben Ansicht.
   var calm = matchMedia('(prefers-reduced-motion: reduce), (hover: none), (pointer: coarse)'), $ = function (q) { return document.querySelector(q); }, race = $('.race'), theatre = $('.theatre'),
-    app = $('.app'), win = $('.app > div'), views = win.querySelectorAll('figure'), slot = $('.slot'), pitch = $('.pitch'), says = document.querySelectorAll('.why span'),
+    app = $('.app'), win = $('.app > div'), views = win.querySelectorAll('figure'), slot = $('.slot'), pal = $('.pal'), pitch = $('.pitch'), says = document.querySelectorAll('.why span'),
     g = null, shown = 0, since = -1e4, timer = 0, now = 0, last = 0, busy = false, size = '';
   function part(p, a, b) { var x = Math.min(1, Math.max(0, (p - a) / (b - a))); return x * x * (3 - 2 * x); }
   function goal() { var r = race.getBoundingClientRect(); return Math.min(1, Math.max(0, -r.top / (r.height - theatre.offsetHeight))); }
@@ -426,7 +378,7 @@ dialog video { display: block; width: 100%; max-height: calc(92vh - 4.2rem); bac
   function draw(p) {
     var go = part(p, 0, .24), k = g.k + (1 - g.k) * go, out = part(p, .01, .13);
     win.style.transform = 'translate3d(' + g.x * (1 - go) + 'px,' + g.y * (1 - go) + 'px,0) scale(' + k + ')';
-    pitch.style.opacity = 1 - out; pitch.style.visibility = out === 1 ? 'hidden' : '';
+    pitch.style.opacity = pal.style.opacity = 1 - out; pitch.style.visibility = out === 1 ? 'hidden' : '';
     if (!timer) turn(); else label();
   }
   // Ansichten kommen immer einzeln: Auch ein schneller Wisch zeigt jede kurz, statt eine zu überspringen.
@@ -451,23 +403,15 @@ dialog video { display: block; width: 100%; max-height: calc(92vh - 4.2rem); bac
   }
   function wake() { if (!busy && g) { busy = true; last = 0; requestAnimationFrame(run); } }
   addEventListener('scroll', wake, { passive: true }); addEventListener('resize', measure); addEventListener('load', measure); calm.addEventListener('change', measure);
-  measure();
+  measure(); setTimeout(function () { document.documentElement.classList.add('ready'); }, 120);
   // Große Bilder vorab entpacken, sonst stockt der erste Moment, in dem sie erscheinen.
   win.querySelectorAll('img').forEach(function (i) { if (i.decode) i.decode().catch(function () {}); });
 
-  // Links auf #open klappen die Hilfe zum ersten Start auf.
-  var help = document.querySelector('.help details');
-  function unfold() { if (location.hash === '#open') help.open = true; }
-  addEventListener('hashchange', unfold); unfold();
-  document.querySelectorAll('a[href="#open"]').forEach(function (a) { a.addEventListener('click', function () { help.open = true; }); });
-
-  // Karten
-  var reel = document.querySelector('.reel'), nudge = document.querySelectorAll('.nudge button');
-  function step(d) { reel.scrollBy({ left: d * (reel.firstElementChild.offsetWidth + 20), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
-  function ends() { nudge[0].disabled = reel.scrollLeft < 8; nudge[1].disabled = reel.scrollLeft > reel.scrollWidth - reel.clientWidth - 8; }
-  nudge[0].addEventListener('click', function () { step(-1); }); nudge[1].addEventListener('click', function () { step(1); });
-  reel.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); step(e.key === 'ArrowRight' ? 1 : -1); } });
-  reel.addEventListener('scroll', ends, { passive: true }); addEventListener('resize', ends); ends();
+  // Links auf Aufklappbares öffnen es auch.
+  function unfold(id) { var d = id === 'open' ? $('.help details') : id && document.getElementById(id); if (d && d.tagName === 'DETAILS') d.open = true; }
+  addEventListener('hashchange', function () { unfold(location.hash.slice(1)); }); unfold(location.hash.slice(1));
+  addEventListener('load', function () { var t = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView({ behavior: 'instant' }); });
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) { a.addEventListener('click', function () { unfold(a.getAttribute('href').slice(1)); }); });
 })();
 
 (function () {
